@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asthm@ppli</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Quicksand:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Mise en page : application mobile en colonne, ciel en en-tête, barre d'onglets en bas ; cartes réservées aux blocs actionnables. */
+:root{
+  --bg:#EDF5F8; --surface:#FFFFFF; --sunk:#E2EDF1; --ink:#12324A; --muted:#55707F; --line:#CFE0E7;
+  --accent:#1D78B0; --accent-ink:#FFFFFF; --accent-soft:#DCEEF8; --leaf:#3F8F55; --leaf-soft:#E1F1E4;
+  --sky1:#9ED3F0; --sky2:#E6F5FB; --sun:#F6C85F; --cloud:#FFFFFF; --hill1:#6DB57F; --hill2:#A9D8AE; --seed:#7FA9BC; --wind:#FFFFFF; --hero-ink:#0F3048;
+  --ill-bg1:#DDF0F8; --ill-bg2:#F7EFC9; --ill-a:#2D6C93; --ill-pink:#F1A6A0; --ill-storm:#6B7F95;
+  --ok:#2C8A57; --warn:#B26A05; --bad:#BC3C28; --info:#2F63A8; --mod:#7A6806;
+  --ok-bg:#E0F2E6; --warn-bg:#FCEFD8; --bad-bg:#F9E0DB; --info-bg:#E2ECF8; --mod-bg:#F5F0D0;
+  --sos:#C8321F; --sos-ink:#FFFFFF;
+  --f-display:"Quicksand", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1724; --surface:#132233; --sunk:#1A2C40; --ink:#E4EEF5; --muted:#9AB0C2; --line:#24384D;
+  --accent:#6CB8E8; --accent-ink:#06192A; --accent-soft:#17324A; --leaf:#7CC98E; --leaf-soft:#16352A;
+  --sky1:#0F2740; --sky2:#1E4466; --sun:#E9E2C0; --cloud:#3A5774; --hill1:#1D4C38; --hill2:#2B6449; --seed:#7E9DB3; --wind:#86A8C4; --hero-ink:#EAF3FA;
+  --ill-bg1:#183149; --ill-bg2:#3A3A22; --ill-a:#8CC3E6; --ill-pink:#D98A86; --ill-storm:#8EA2B8;
+  --ok:#5CC48D; --warn:#F0A43A; --bad:#F27B66; --info:#82AAE8; --mod:#E5CF63;
+  --ok-bg:#15352A; --warn-bg:#3A2A10; --bad-bg:#3D1C17; --info-bg:#182B45; --mod-bg:#353015;
+  --sos:#E4533E; --sos-ink:#FFFFFF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1724; --surface:#132233; --sunk:#1A2C40; --ink:#E4EEF5; --muted:#9AB0C2; --line:#24384D;
+  --accent:#6CB8E8; --accent-ink:#06192A; --accent-soft:#17324A; --leaf:#7CC98E; --leaf-soft:#16352A;
+  --sky1:#0F2740; --sky2:#1E4466; --sun:#E9E2C0; --cloud:#3A5774; --hill1:#1D4C38; --hill2:#2B6449; --seed:#7E9DB3; --wind:#86A8C4; --hero-ink:#EAF3FA;
+  --ill-bg1:#183149; --ill-bg2:#3A3A22; --ill-a:#8CC3E6; --ill-pink:#D98A86; --ill-storm:#8EA2B8;
+  --ok:#5CC48D; --warn:#F0A43A; --bad:#F27B66; --info:#82AAE8; --mod:#E5CF63;
+  --ok-bg:#15352A; --warn-bg:#3A2A10; --bad-bg:#3D1C17; --info-bg:#182B45; --mod-bg:#353015;
+  --sos:#E4533E; --sos-ink:#FFFFFF; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 calc(92px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:1.4rem} h3{font-size:1.1rem}
+p{margin:0}
+a{color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.87rem}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+/* barre du haut */
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:6px;margin-right:auto;font:700 1.35rem var(--f-display);letter-spacing:-.01em;color:var(--ink)}
+.logo .at{color:var(--accent)}
+.logo svg{width:28px;height:28px}
+.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+.iconbtn svg{width:20px;height:20px}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
+#profileSel{max-width:52vw;font-weight:700}
+textarea{width:100%;min-height:64px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{display:flex;flex-direction:column;gap:22px;padding-top:16px}
+section{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.btn{font:700 .95rem var(--f-body);border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.leaf{background:var(--leaf);border-color:var(--leaf);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:6px 10px;font-size:.85rem}
+.demo-flag{font:700 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.07em;background:var(--mod-bg);color:var(--mod);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.status{min-height:1.4em;font-size:.9rem;color:var(--muted)}
+/* héros */
+.hero{position:relative;border-radius:24px;overflow:hidden;min-height:228px;color:var(--hero-ink);isolation:isolate}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-in{position:relative;padding:18px 18px 70px;display:flex;flex-direction:column;gap:6px}
+.hero-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;opacity:.8}
+.hero h1{font-size:2rem}
+.modechip{display:inline-flex;gap:6px;align-items:center;margin-top:6px;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--ink);font-weight:700;font-size:.85rem;padding:4px 10px;border-radius:999px}
+.now{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--ink);border-radius:16px;padding:8px 12px}
+.now svg{width:46px;height:40px}
+.now b{font:500 1.6rem var(--f-mono)}
+.place{display:flex;align-items:center;gap:4px;font-weight:700;font-size:.92rem}
+.place svg{width:16px;height:16px}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+@keyframes floaty{0%{transform:translate(0,0)}50%{transform:translate(8px,-6px)}100%{transform:translate(0,0)}}
+.cl1{animation:drift 14s ease-in-out infinite alternate}.cl2{animation:drift 19s ease-in-out infinite alternate-reverse}.seeds{animation:floaty 9s ease-in-out infinite}
+/* numéros d'urgence */
+.sos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sos>div{display:flex;flex-direction:column;border-radius:14px;padding:10px 12px;background:var(--sunk);min-width:0}
+.sos b{font:500 1.5rem var(--f-mono)}
+.sos span{font-size:.8rem;color:var(--muted)}
+/* alertes */
+.alert{border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;border-left:5px solid}
+.alert.warn{background:var(--warn-bg);border-color:var(--warn)} .alert.info{background:var(--info-bg);border-color:var(--info)} .alert.good{background:var(--ok-bg);border-color:var(--ok)} .alert.bad{background:var(--bad-bg);border-color:var(--bad)}
+/* prévisions */
+.fcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fcday{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
+.fcday svg{width:48px;height:42px}
+.fcday .d{font-weight:700;font-size:.9rem}
+.fcday .t{font:500 1rem var(--f-mono)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:440px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font:700 .76rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk)}
+td.lab{font-weight:700}
+.tracked::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:7px;vertical-align:middle;box-shadow:0 0 0 1px var(--warn)}
+.chip{display:inline-flex;align-items:baseline;gap:6px;border-radius:999px;padding:2px 9px;font-size:.84rem;font-weight:700;white-space:nowrap}
+.chip .num{font-weight:500;font-size:.76rem;opacity:.85}
+.l0{background:var(--ok-bg);color:var(--ok)} .l1{background:var(--mod-bg);color:var(--mod)} .l2{background:var(--warn-bg);color:var(--warn)} .l3{background:var(--bad-bg);color:var(--bad)} .lx{background:var(--sunk);color:var(--muted)}
+details summary{cursor:pointer;font-weight:700}
+/* formulaires */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-size:.92rem}
+.seg input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>.lbl{font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+/* sous-onglets */
+.subtabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--sunk);border-radius:14px}
+.subtabs button{flex:1 1 auto;border:0;background:transparent;color:var(--muted);font:700 .9rem var(--f-body);padding:8px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.subtabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pagehead{display:flex;align-items:center;gap:12px}
+.pagehead svg{width:44px;height:44px;flex:none}
+/* barre d'onglets */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabbar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.tabbar button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;cursor:pointer;font:700 .7rem var(--f-body);line-height:1.15;text-align:center}
+.tabbar button svg{width:24px;height:24px}
+.tabbar button[aria-selected="true"]{color:var(--accent);background:var(--accent-soft)}
+/* listes */
+.entries{display:flex;flex-direction:column}
+.entry{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;width:100%}
+button.entry{cursor:pointer} button.entry:hover{background:var(--sunk)}
+.scorebar{height:10px;border-radius:5px;background:var(--sunk);overflow:hidden}
+.scorebar i{display:block;height:100%;background:var(--accent)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi div{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi b{font:500 1.4rem var(--f-mono)}
+.badge{font:700 .72rem var(--f-body);padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.verdict{font-family:var(--f-display);font-weight:700;font-size:1.5rem}
+.corr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(90px,1fr) 64px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ctrack{position:relative;height:12px;background:var(--sunk);border-radius:6px}
+.ctrack::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.ctrack i{position:absolute;top:0;bottom:0;border-radius:6px}
+.results{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.results button{text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 10px;font:inherit;cursor:pointer}
+.results button:last-child{border-bottom:0}
+svg.chart text{fill:var(--muted);font:19px var(--f-mono)}
+.entry .badge{white-space:normal;line-height:1.3}
+/* zone DEP */
+.zone{display:flex;gap:14px;align-items:center;border-radius:16px;padding:14px;border:1px solid}
+.zone .big{font:500 2rem var(--f-mono)}
+.zone.z0{background:var(--ok-bg);border-color:var(--ok)} .zone.z1{background:var(--warn-bg);border-color:var(--warn)} .zone.z2{background:var(--bad-bg);border-color:var(--bad)}
+/* documents */
+.docrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.docrow .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.docrow .ic svg{width:22px;height:22px}
+.person{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 1rem var(--f-display);background:var(--leaf-soft);color:var(--leaf)}
+.avatar.ipa{background:var(--accent-soft);color:var(--accent)}
+/* messagerie */
+.chat{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding:8px;background:var(--sunk);border-radius:14px}
+.bubble{max-width:82%;padding:9px 12px;border-radius:16px;display:flex;flex-direction:column;gap:2px}
+.bubble.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.bubble.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bubble.auto{align-self:center;background:transparent;color:var(--muted);font-size:.85rem;text-align:center;max-width:92%}
+.bubble time{font-size:.72rem;opacity:.75}
+.chatform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+/* éducation */
+.caps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media (min-width:640px){.caps{grid-auto-columns:minmax(232px,40%)}}
+.capsule{scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer}
+.capsule svg{width:100%;height:auto;display:block;aspect-ratio:16/10;max-width:100%}
+.capsule .c-in{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.capsule .done{color:var(--ok);font-weight:700;font-size:.82rem}
+.progress{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--leaf)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)} .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+/* fenêtre */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(8,20,32,.5);display:flex;align-items:flex-end;justify-content:center;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+.sheet img{border-radius:12px}
+.sheet .ill svg{width:100%;height:auto;border-radius:16px;display:block}
+footer{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+@media (max-width:480px){.entry{grid-template-columns:76px minmax(0,1fr) auto}.corr{grid-template-columns:minmax(0,1fr) 64px}.corr .ctrack{grid-column:1/-1;grid-row:2}.hero h1{font-size:1.7rem}.fcgrid{gap:6px}.fcday{padding:8px}}
+@media (prefers-reduced-motion: reduce){.cl1,.cl2,.seeds{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="wrap bar">
+    <div class="logo" aria-label="Asthm@ppli"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--accent-soft)"/><path d="M6 13c4-3 8 3 12 0s6-2 8 0M6 19c4-3 8 3 12 0s6-2 8 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg><span>Asthm<span class="at">@</span>ppli</span></div>
+    <label class="small muted" for="profileSel" hidden>Profil suivi</label>
+    <select id="profileSel" aria-label="Profil suivi"></select>
+    <button class="iconbtn" id="gear" aria-label="Profils et réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  </div>
+</header>
+<main id="view" class="wrap"></main>
+<nav class="tabbar" aria-label="Sections"><div class="in" id="tabs" role="tablist">
+  <button data-tab="dash" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><path d="M8 2v1.5M2 9h1.5M3.8 4.8l1 1M12.2 4.8l-1 1"/><path d="M9 19h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.4A3 3 0 0 0 9 19z"/></svg>Tableau de bord</button>
+  <button data-tab="controle" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.5" fill="currentColor"/></svg>Mon auto-contrôle</button>
+  <button data-tab="journal" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Mon journal</button>
+  <button data-tab="docs" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Mes documents</button>
+  <button data-tab="edu" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 20c3-4 6-7 10-10"/></svg>Éducation</button>
+</div></nav>
+<div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="sheet"></div></div>
+
+<script>
+/* ===================== utilitaires ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>iso(new Date());
+function addDays(s,n){const [y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n));}
+function daysBetween(a,b){const [y1,m1,d1]=a.split('-').map(Number),[y2,m2,d2]=b.split('-').map(Number);return Math.round((new Date(y2,m2-1,d2)-new Date(y1,m1-1,d1))/864e5);}
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});};
+const fmtLong=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});};
+const fmtDay=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});};
+const fmtTime=ts=>new Date(ts).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const uid=()=>Math.random().toString(36).slice(2,10);
+const round=(v,d=0)=>v==null||isNaN(v)?null:Math.round(v*10**d)/10**d;
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const first=s=>String(s||'').trim().split(/\s+/)[0]||'';
+
+/* ===================== référentiels ===================== */
+// Seuils indicatifs en grains/m³ (faible < s0 ≤ modéré < s1 ≤ élevé < s2 ≤ très élevé). À calibrer avec Atmo/RNSA et un soignant.
+const TAXA=[
+  {k:'alder',label:'Aulne',th:[10,50,100]},{k:'birch',label:'Bouleau',th:[10,50,200]},{k:'grass',label:'Graminées',th:[5,20,50]},
+  {k:'mugwort',label:'Armoise',th:[5,15,30]},{k:'olive',label:'Olivier',th:[10,50,200]},{k:'ragweed',label:'Ambroisie',th:[5,10,50]}];
+const LEVELS=['Faible','Modéré','Élevé','Très élevé'];
+function level(t,v){if(v==null)return -1;if(v<t.th[0])return 0;if(v<t.th[1])return 1;if(v<t.th[2])return 2;return 3;}
+const AQI_L=['Bon','Moyen','Dégradé','Mauvais','Très mauvais','Extrêmement mauvais'];
+function aqiLevel(v){if(v==null)return -1;return v<20?0:v<40?1:v<60?2:v<80?3:v<100?4:5;}
+const aqiChip=v=>{const l=aqiLevel(v);if(l<0)return '<span class="chip lx">—</span>';const c=['l0','l0','l1','l2','l3','l3'][l];return `<span class="chip ${c}">${AQI_L[l]} <span class="num">${Math.round(v)}</span></span>`;};
+const pchip=(t,v)=>{const l=level(t,v);return l<0?'<span class="chip lx">—</span>':`<span class="chip l${l}">${LEVELS[l]} <span class="num">${round(v,1)}</span></span>`;};
+const TYPES={adulte:'Adulte',jeune:'Jeune (15 à 17 ans)'};
+
+/* ===================== icônes et illustrations ===================== */
+const IC={
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/></svg>',
+  rx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h3a2 2 0 0 1 0 4H8V8zM8 12v4M10.5 12l3 4M14 16l3-4"/></svg>',
+  img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+};
+// Météo : codes WMO
+function wKind(c){if(c==null)return 'na';if(c===0)return 'sun';if(c<=2)return 'partly';if(c===3)return 'cloud';if(c===45||c===48)return 'fog';if((c>=51&&c<=67)||(c>=80&&c<=82))return 'rain';if((c>=71&&c<=77)||c===85||c===86)return 'snow';if(c>=95)return 'storm';return 'cloud';}
+const W_LABEL={sun:'Ensoleillé',partly:'Éclaircies',cloud:'Couvert',fog:'Brouillard',rain:'Pluie',snow:'Neige',storm:'Orage',na:'Indisponible'};
+function wIcon(c){
+  const k=wKind(c);
+  const sun=(x,y,r)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="var(--sun)"/>${[0,45,90,135,180,225,270,315].map(a=>{const R=a*Math.PI/180;return `<line x1="${x+Math.cos(R)*(r+3)}" y1="${y+Math.sin(R)*(r+3)}" x2="${x+Math.cos(R)*(r+7)}" y2="${y+Math.sin(R)*(r+7)}" stroke="var(--sun)" stroke-width="2.5" stroke-linecap="round"/>`;}).join('')}</g>`;
+  const cloud=(f)=>`<g fill="${f}" stroke="var(--line)" stroke-width="1"><path d="M15 38h26a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0-5 18z"/></g>`;
+  let b='';
+  if(k==='sun')b=sun(28,24,10);
+  else if(k==='partly')b=sun(20,16,8)+cloud('var(--cloud)');
+  else if(k==='cloud'||k==='na')b=cloud('var(--cloud)');
+  else if(k==='fog')b=cloud('var(--cloud)')+'<g stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="43" x2="44" y2="43"/><line x1="16" y1="47" x2="40" y2="47"/></g>';
+  else if(k==='rain')b=cloud('var(--cloud)')+'<g stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"><line x1="20" y1="41" x2="17" y2="47"/><line x1="29" y1="41" x2="26" y2="47"/><line x1="38" y1="41" x2="35" y2="47"/></g>';
+  else if(k==='snow')b=cloud('var(--cloud)')+'<g fill="var(--accent)"><circle cx="19" cy="44" r="2"/><circle cx="28" cy="46" r="2"/><circle cx="37" cy="44" r="2"/></g>';
+  else if(k==='storm')b=cloud('var(--ill-storm)')+'<path d="M29 36l-6 9h6l-3 8 9-11h-6l3-6z" fill="var(--sun)"/>';
+  return `<svg viewBox="0 0 56 52" aria-hidden="true">${b}</svg>`;
+}
+function scene(){
+  return `<svg class="scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+  <rect width="400" height="200" fill="url(#skyg)"/>
+  <circle cx="338" cy="46" r="24" fill="var(--sun)" opacity=".85"/><circle cx="338" cy="46" r="36" fill="var(--sun)" opacity=".18"/>
+  <g class="cl1" fill="var(--cloud)" opacity=".92"><ellipse cx="236" cy="62" rx="38" ry="11"/><circle cx="224" cy="54" r="14"/><circle cx="246" cy="50" r="18"/></g>
+  <g class="cl2" fill="var(--cloud)" opacity=".75"><ellipse cx="300" cy="104" rx="30" ry="9"/><circle cx="292" cy="98" r="11"/><circle cx="308" cy="95" r="13"/></g>
+  <g fill="none" stroke="var(--wind)" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M150 120c16-8 30-8 44 0s30 8 44 0"/><path d="M178 134c12-6 24-6 36 0"/></g>
+  <path d="M0 150C70 122 140 128 210 146S340 128 400 138V200H0Z" fill="var(--hill2)"/>
+  <path d="M0 170C90 150 180 162 260 172S360 158 400 164V200H0Z" fill="var(--hill1)"/>
+  <g stroke="var(--hill1)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M352 160v-18M346 148c4 0 6-3 6-6M358 152c-4 0-6-3-6-6"/><path d="M60 172v-14M55 162c3 0 5-2 5-5"/></g>
+  <g class="seeds" stroke="var(--seed)" stroke-width="1" fill="none"><g transform="translate(120 96)"><path d="M0 0v10"/><path d="M0 0l-5-4M0 0l5-4M0 0v-6M0 0l-6 1M0 0l6 1"/></g><g transform="translate(270 140) scale(.8)"><path d="M0 0v10"/><path d="M0 0l-5-4M0 0l5-4M0 0v-6M0 0l-6 1M0 0l6 1"/></g><g transform="translate(196 84) scale(.7)"><path d="M0 0v10"/><path d="M0 0l-5-4M0 0l5-4M0 0v-6M0 0l-6 1M0 0l6 1"/></g></g>
+  </svg>`;
+}
+const ILLW=(inner)=>`<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" fill="var(--ill-bg1)"/><circle cx="134" cy="16" r="30" fill="var(--ill-bg2)"/><path d="M0 86c40-10 80-6 160 2v12H0z" fill="var(--hill2)"/>${inner}</svg>`;
+const ILL={
+  lungs:()=>ILLW(`<path d="M80 12v28" stroke="var(--ill-a)" stroke-width="6" stroke-linecap="round"/><path d="M74 34c-22 0-36 24-36 44 0 8 8 10 16 6 10-5 20-11 20-26z" fill="var(--ill-pink)"/><path d="M86 34c22 0 36 24 36 44 0 8-8 10-16 6-10-5-20-11-20-26z" fill="var(--ill-pink)"/><path d="M80 38l-14 14m14-14l14 14M66 52l-6 10m34-10l6 10" stroke="var(--ill-a)" stroke-width="3" stroke-linecap="round" fill="none"/>`),
+  inhaler:()=>ILLW(`<rect x="56" y="18" width="22" height="46" rx="8" fill="var(--ill-a)"/><path d="M60 58h40a6 6 0 0 1 6 6v8H60z" fill="var(--accent)"/><rect x="62" y="10" width="10" height="12" rx="3" fill="var(--ill-pink)"/><g fill="var(--cloud)" stroke="var(--line)"><circle cx="118" cy="66" r="6"/><circle cx="130" cy="60" r="8"/><circle cx="144" cy="66" r="5"/></g>`),
+  flower:()=>ILLW(`<path d="M70 92V50" stroke="var(--leaf)" stroke-width="4"/><path d="M70 70c-12-2-18-10-18-16 10 0 16 6 18 16z" fill="var(--leaf)"/>${[0,60,120,180,240,300].map(a=>{const R=a*Math.PI/180;return `<circle cx="${70+Math.cos(R)*12}" cy="${40+Math.sin(R)*12}" r="9" fill="var(--ill-pink)"/>`;}).join('')}<circle cx="70" cy="40" r="8" fill="var(--sun)"/><g fill="var(--sun)">${[[98,30],[110,44],[104,22],[122,34],[116,54],[130,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>`),
+  storm:()=>ILLW(`<path d="M44 56h64a14 14 0 0 0 0-28 20 20 0 0 0-38-4 16 16 0 0 0-26 32z" fill="var(--ill-storm)"/><path d="M80 52l-10 16h10l-5 14 16-20H81l5-10z" fill="var(--sun)"/><g fill="var(--sun)"><circle cx="54" cy="72" r="2"/><circle cx="104" cy="70" r="2"/><circle cx="114" cy="80" r="1.6"/><circle cx="48" cy="82" r="1.6"/></g>`),
+  meter:()=>ILLW(`<rect x="40" y="34" width="84" height="22" rx="11" fill="var(--surface)" stroke="var(--ill-a)" stroke-width="3"/><rect x="46" y="40" width="24" height="10" rx="3" fill="var(--bad)"/><rect x="72" y="40" width="22" height="10" rx="3" fill="var(--warn)"/><rect x="96" y="40" width="22" height="10" rx="3" fill="var(--ok)"/><path d="M108 30v30" stroke="var(--ill-a)" stroke-width="3"/><rect x="18" y="38" width="22" height="14" rx="4" fill="var(--ill-a)"/><g fill="none" stroke="var(--cloud)" stroke-width="3" stroke-linecap="round"><path d="M128 40c6 0 10 2 14 0M128 50c6 0 10 2 14 0"/></g>`),
+  run:()=>ILLW(`<circle cx="88" cy="22" r="8" fill="var(--ill-a)"/><path d="M86 32l-8 22 14 10-4 18M78 54l-14 10M84 38l14 8 10-6M84 38l-16 2-6 10" stroke="var(--ill-a)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g stroke="var(--cloud)" stroke-width="3" stroke-linecap="round"><path d="M30 40h22M24 52h22M34 64h18"/></g>`),
+  smoke:()=>ILLW(`<rect x="34" y="52" width="80" height="12" rx="3" fill="var(--surface)" stroke="var(--line)"/><rect x="34" y="52" width="20" height="12" rx="3" fill="var(--warn)"/><path d="M118 48c6-6-4-10 2-18s-2-12 2-16" stroke="var(--muted)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="80" cy="50" r="36" fill="none" stroke="var(--bad)" stroke-width="6"/><path d="M55 25l50 50" stroke="var(--bad)" stroke-width="6"/>`),
+  plan:()=>ILLW(`<rect x="50" y="10" width="60" height="78" rx="6" fill="var(--surface)" stroke="var(--line)"/><rect x="58" y="22" width="44" height="14" rx="4" fill="var(--ok)"/><rect x="58" y="42" width="44" height="14" rx="4" fill="var(--warn)"/><rect x="58" y="62" width="44" height="14" rx="4" fill="var(--bad)"/>`),
+  bag:()=>ILLW(`<path d="M52 36a10 10 0 0 1 10-10h36a10 10 0 0 1 10 10v48H52z" fill="var(--accent)"/><path d="M68 26v-6a12 12 0 0 1 24 0v6" stroke="var(--ill-a)" stroke-width="5" fill="none"/><rect x="62" y="50" width="36" height="24" rx="6" fill="var(--accent-soft)"/><rect x="74" y="54" width="10" height="16" rx="3" fill="var(--ill-a)"/><path d="M78 68h10v4H78z" fill="var(--ill-pink)"/>`),
+  shield:()=>ILLW(`<path d="M80 12l30 10v22c0 22-14 36-30 42-16-6-30-20-30-42V22z" fill="var(--leaf)"/><path d="M80 32v26M67 45h26" stroke="var(--surface)" stroke-width="7" stroke-linecap="round"/><g fill="var(--ill-pink)">${[[26,30],[132,64],[30,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')}</g>`),
+  school:()=>ILLW(`<path d="M44 44l36-22 36 22v42H44z" fill="var(--ill-pink)"/><rect x="72" y="60" width="16" height="26" fill="var(--ill-a)"/><rect x="52" y="52" width="12" height="12" fill="var(--surface)"/><rect x="96" y="52" width="12" height="12" fill="var(--surface)"/><path d="M80 22V6" stroke="var(--ill-a)" stroke-width="3"/><path d="M80 6h14l-4 5 4 5H80z" fill="var(--accent)"/>`),
+  heart:()=>ILLW(`<path d="M80 84S40 60 40 38a18 18 0 0 1 40-6 18 18 0 0 1 40 6c0 22-40 46-40 46z" fill="var(--ill-pink)"/><path d="M48 50h18l6-12 8 22 6-10h26" stroke="var(--surface)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`),
+};
+
+/* ===================== contenus éducatifs (à faire valider par un soignant) ===================== */
+// aud : a = adulte, j = jeune 15-17 ans, p = parent d'un enfant
+const CAPS=[
+  {id:'quoi',aud:'ajp',ill:'lungs',t:"L'asthme, c'est quoi ?",b:["Les bronches sont enflammées en permanence, même les jours où tout va bien.","Lors d'une crise, elles se resserrent, gonflent et produisent du mucus : l'air passe mal.","Toux, sifflements, essoufflement, poitrine serrée : ce sont les signes à reconnaître.","L'asthme ne se guérit pas, mais bien traité, il permet de vivre normalement."]},
+  {id:'fond',aud:'ajp',ill:'inhaler',t:'Traitement de fond ou de secours ?',b:["Le traitement de fond agit sur l'inflammation. Il se prend tous les jours, même sans symptôme.","Le traitement de secours ouvre les bronches en quelques minutes. Il soulage, mais ne soigne pas l'inflammation.","Besoin du secours plus de 2 fois par semaine ? L'asthme n'est pas contrôlé : parlez-en à votre médecin ou à votre IPA."]},
+  {id:'tech',aud:'ajp',ill:'inhaler',t:'Bien utiliser son inhalateur',b:["Une mauvaise technique est une cause fréquente d'échec du traitement.","La technique dépend du dispositif (spray ou poudre). Demandez une démonstration à votre pharmacien ou à votre IPA, et montrez-leur comment vous faites.","Avec un spray, une chambre d'inhalation évite d'avoir à synchroniser la pression et l'inspiration.","Après un corticoïde inhalé, rincez-vous la bouche et recrachez."]},
+  {id:'declencheurs',aud:'ajp',ill:'flower',t:'Mes déclencheurs',b:["Pollens, acariens, moisissures, poils d'animaux, tabac, pollution, rhumes, froid, effort, émotions fortes : chacun a les siens.","Les connaître permet de les éviter ou de les anticiper.","L'onglet « Mon journal » vous aide à repérer les vôtres à partir de vos saisies."]},
+  {id:'orage',aud:'ajp',ill:'storm',t:"L'asthme d'orage",b:["En saison des pollens, un orage peut briser les grains en particules très fines qui descendent profondément dans les bronches.","En novembre 2016 à Melbourne, un orage a envoyé des milliers de personnes aux urgences en quelques heures.","Le bon réflexe : rester à l'intérieur, fenêtres fermées, pendant l'orage et juste après."]},
+  {id:'dep',aud:'ajp',ill:'meter',t:'Le DEP, votre thermomètre du souffle',b:["Le débit expiratoire de pointe mesure la vitesse de votre souffle, en litres par minute.","On le compare à votre meilleure valeur personnelle.","80 % ou plus : zone verte. De 50 à 80 % : zone orange, appliquez votre plan d'action. Moins de 50 % : zone rouge, c'est une urgence.","Soufflez 3 fois, debout, et notez la meilleure des trois."]},
+  {id:'plan',aud:'ajp',ill:'plan',t:"Le plan d'action",b:["C'est un document écrit avec votre médecin : quoi faire selon vos symptômes ou votre DEP.","Zone verte : traitement habituel. Zone orange : renforcer comme prévu. Zone rouge : traitement de secours et appel au 15.","Gardez-en une photo dans « Mes documents » pour l'avoir toujours sur vous."]},
+  {id:'sport',aud:'aj',ill:'run',t:'Sport et asthme',b:["Un asthme bien contrôlé n'empêche pas le sport : de nombreux sportifs de haut niveau sont asthmatiques.","Échauffez-vous progressivement et gardez votre traitement de secours à portée de main.","Si votre médecin l'a prévu, prenez-le avant l'effort. Une gêne à chaque effort signale un asthme insuffisamment contrôlé."]},
+  {id:'tabacj',aud:'j',ill:'smoke',t:'Cigarette, chicha, vape',b:["La fumée irrite des bronches déjà enflammées et rend le traitement moins efficace.","La chicha et la cigarette électronique irritent aussi les voies respiratoires.","La fumée des autres compte aussi : demandez à vos proches de ne pas fumer près de vous."]},
+  {id:'tabaca',aud:'ap',ill:'smoke',t:'Tabac et asthme',b:["Le tabac aggrave l'asthme et réduit l'efficacité des corticoïdes inhalés.","Le tabagisme passif est particulièrement nocif pour un enfant asthmatique : pas de fumée à la maison ni en voiture.","Pour arrêter, votre médecin, votre pharmacien, votre IPA ou Tabac info service au 39 89 peuvent vous aider."]},
+  {id:'lycee',aud:'j',ill:'bag',t:'Au lycée, en soirée, en voyage',b:["Votre traitement de secours vous suit partout : sac, poche, casier de sport.","Au lycée, un PAI (projet d'accueil individualisé) organise l'aide en cas de crise.","Expliquez à un ou deux amis proches quoi faire si vous faites une crise."]},
+  {id:'grippe',aud:'ap',ill:'shield',t:"Rhumes, grippe et asthme",b:["Les infections virales sont une cause fréquente de crises, surtout en hiver.","La vaccination contre la grippe est recommandée chaque automne pour les personnes asthmatiques : parlez-en à votre médecin ou votre pharmacien.","Lavez-vous les mains souvent et aérez votre logement chaque jour."]},
+  {id:'ecole',aud:'p',ill:'school',t:"Votre enfant à l'école",b:["Le PAI, établi avec le médecin et l'établissement, précise les gestes en cas de crise et autorise le traitement sur place.","Mettez une trousse avec le traitement de secours et la chambre d'inhalation dans le cartable.","Informez aussi le centre de loisirs, le club de sport et les grands-parents."]},
+  {id:'emotions',aud:'aj',ill:'heart',t:'Stress et émotions',b:["Le rire, les pleurs ou le stress peuvent déclencher une gêne respiratoire.","Une respiration lente, par le nez, aide à reprendre le contrôle.","Si l'asthme vous pèse au quotidien, parlez-en : votre IPA peut vous orienter."]},
+];
+const QUIZ=[
+  {aud:'ajp',q:'À quoi sert le traitement de fond ?',o:["Ouvrir les bronches pendant une crise","Réduire l'inflammation des bronches au quotidien","Remplacer le traitement de secours","Il se prend seulement en hiver"],c:1,e:"Le traitement de fond agit sur l'inflammation. Il se prend tous les jours, même quand tout va bien."},
+  {aud:'ajp',q:'Le traitement de secours est utilisé 4 fois par semaine depuis un mois. Cela signifie :',o:["Tout va bien, c'est fait pour ça","L'asthme n'est pas bien contrôlé : il faut en parler au soignant","Il faut doubler le traitement de fond sans avis","Il faut arrêter le traitement de secours"],c:1,e:"Au-delà de 2 prises par semaine, l'asthme n'est pas contrôlé. Le traitement doit être réévalué par un soignant."},
+  {aud:'ajp',q:'Après la prise d’un corticoïde inhalé, il faut :',o:["Boire un café","Se rincer la bouche et recracher","Retenir sa respiration une minute","Rien de particulier"],c:1,e:"Le rinçage limite les effets indésirables locaux, comme le muguet (mycose de la bouche) ou une voix enrouée."},
+  {aud:'ajp',q:'Un orage éclate en pleine saison des pollens. Le meilleur réflexe :',o:["Sortir prendre l'air frais","Rester à l'intérieur, fenêtres fermées","Ouvrir les fenêtres pour aérer","Faire du sport, l'air est lavé"],c:1,e:"Les orages peuvent fragmenter les pollens en fines particules : c'est l'asthme d'orage. Mieux vaut rester à l'abri, fenêtres fermées."},
+  {aud:'ajp',q:'Le DEP est à 45 % de la meilleure valeur personnelle. Dans quelle zone est-on ?',o:['Verte','Orange','Rouge'],c:2,e:"Moins de 50 % : zone rouge. On applique le plan d'action (traitement de secours) et on appelle le 15."},
+  {aud:'ajp',q:"Lequel de ces signes n'est PAS un signe de gravité ?",o:["Avoir du mal à parler ou à finir une phrase","Des lèvres ou des ongles bleutés","Le traitement de secours ne soulage pas","Une petite toux le matin qui passe vite"],c:3,e:"Difficulté à parler, lèvres bleutées et absence de soulagement imposent d'appeler le 15."},
+  {aud:'ajp',q:"À quoi sert une chambre d'inhalation ?",o:["À conserver le médicament au frais","À éviter d'avoir à synchroniser la pression et l'inspiration","À remplacer le traitement de fond","À mesurer le souffle"],c:1,e:"La chambre retient le médicament quelques secondes : on l'inspire calmement, sans coordination difficile. Davantage de médicament atteint les bronches."},
+  {aud:'aj',q:'Avec un asthme bien contrôlé, peut-on faire du sport intensif ?',o:["Non, jamais","Oui, avec un échauffement progressif et le traitement de secours à portée de main","Seulement de la natation","Seulement en intérieur"],c:1,e:"Le sport est recommandé. Une gêne à chaque effort signale plutôt un asthme insuffisamment contrôlé."},
+  {aud:'j',q:'La cigarette électronique et la chicha :',o:["Sont sans danger pour les bronches","Irritent aussi les voies respiratoires","Soignent l'asthme","Ne concernent que les adultes"],c:1,e:"Elles irritent les bronches. Le plus sûr pour un asthmatique est de ne pas fumer, quel que soit le produit."},
+  {aud:'j',q:'Au lycée, quel document organise votre prise en charge en cas de crise ?',o:['Le carnet de correspondance','Le PAI (projet d’accueil individualisé)','Le bulletin scolaire','Aucun, ce n’est pas possible'],c:1,e:"Le PAI est établi avec le médecin et l'établissement. Il autorise le traitement sur place et décrit les gestes à faire."},
+  {aud:'ap',q:'Pour une personne asthmatique, le vaccin contre la grippe est :',o:['Déconseillé','Recommandé chaque automne','Inutile','Réservé aux plus de 80 ans'],c:1,e:"Les infections respiratoires déclenchent des crises. La vaccination antigrippale est recommandée chaque année aux personnes asthmatiques."},
+  {aud:'ap',q:'Quel numéro peut aider à arrêter de fumer ?',o:['Le 15','Le 39 89 (Tabac info service)','Le 112','Le 3615'],c:1,e:"Tabac info service répond au 39 89. Votre médecin, votre pharmacien ou votre IPA peuvent aussi vous accompagner."},
+  {aud:'p',q:'Votre enfant tousse la nuit plusieurs fois par semaine. Cela signifie probablement :',o:["Qu'il a simplement froid","Que son asthme n'est pas bien contrôlé : à signaler au médecin","Qu'il faut arrêter le traitement de fond","Rien de particulier"],c:1,e:"Des réveils nocturnes liés à l'asthme sont un critère de mauvais contrôle. Le traitement doit être réévalué."},
+  {aud:'p',q:"Qui faut-il informer de l'asthme de votre enfant ?",o:["Personne, c'est privé","L'école, le centre de loisirs, le club de sport et les proches qui le gardent","Seulement le pédiatre","Seulement les grands-parents"],c:1,e:"Tous ceux qui le gardent doivent savoir reconnaître une crise et où trouver le traitement de secours."},
+];
+const audOf=p=>p&&p.type==='jeune'?'j':p&&p.type==='enfant'?'p':'a';
+const AUD_LABEL={a:'adulte',j:'jeune (15 ans et plus)',p:'parent'};
+
+/* ===================== état ===================== */
+const KEY='asthmappli.v1';
+let S=load();
+function load(){try{const r=localStorage.getItem(KEY);if(r){const s=JSON.parse(r);if(s&&s.v===2)return s;}}catch(e){}return seed();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const prof=()=>S.profiles.find(p=>p.id===S.active)||S.profiles[0];
+const isChild=p=>p&&p.type==='enfant';
+const L=(obj,p)=>obj[p.id]||(obj[p.id]=[]);
+
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+function seed(){
+  const lyon={nom:'Lyon',code:'69123',cp:'69001',lat:45.758,lon:4.835};
+  const t=today(),now=Date.now();
+  const a={id:'demo-a',nom:'Camille',type:'adulte',age:34,commune:lyon,sens:['grass','birch'],seuil:1,fond:'Corticoïde inhalé matin et soir',secours:'Bronchodilatateur de secours',depBest:480,demo:true};
+  const j={id:'demo-j',nom:'Inès',type:'jeune',age:16,commune:lyon,sens:['grass','olive'],seuil:1,fond:'',secours:'Bronchodilatateur de secours',depBest:420,demo:true};
+  return {v:2,user:{prenom:'Camille'},profiles:[a,j],active:'demo-a',tab:'dash',sub:{},
+    journal:{'demo-a':demoJournal(480),'demo-j':[]},
+    tests:{'demo-a':[[-28,19],[-21,17],[-14,15],[-7,16]].map(([d,s])=>({date:addDays(t,d),kind:'act',score:s})),'demo-j':[]},
+    contacts:{'demo-a':[
+      {id:'c1',role:'Infirmier(ère) en pratique avancée',nom:'Aurélie Durand (exemple)',tel:'01 23 45 67 89',adresse:'Service de pneumologie',referent:true,demo:true},
+      {id:'c2',role:'Pneumologue',nom:'Dr A. Martin (exemple)',tel:'01 23 45 67 80',adresse:'Cabinet de pneumologie',demo:true},
+      {id:'c3',role:'Pharmacie',nom:'Pharmacie des Tilleuls (exemple)',tel:'01 23 45 67 81',adresse:'',demo:true}],'demo-j':[]},
+    chat:{'demo-a':[
+      {id:'m1',from:'them',text:"Bonjour Camille, je suis votre IPA référente. Pensez à faire votre test de contrôle chaque semaine : je le regarde avant notre prochain rendez-vous.",ts:now-3*864e5,demo:true},
+      {id:'m2',from:'me',text:"Merci ! J'ai eu plus de symptômes cette semaine avec les graminées.",ts:now-2*864e5-36e5,demo:true},
+      {id:'m3',from:'them',text:"Merci de l'avoir noté dans votre journal. Regardez la capsule sur la technique d'inhalation, on en reparle au rendez-vous.",ts:now-2*864e5,demo:true}],'demo-j':[]},
+    docs:{'demo-a':[
+      {id:'d1',cat:'cr',kind:'Consultation',titre:'Consultation de pneumologie',date:addDays(t,-40),auteur:'Dr A. Martin',note:'Asthme partiellement contrôlé. Traitement de fond poursuivi, contrôle dans 3 mois.',demo:true},
+      {id:'d2',cat:'cr',kind:'EFR (spirométrie)',titre:'Explorations fonctionnelles respiratoires',date:addDays(t,-41),auteur:'Service de pneumologie',note:'Spirométrie avec test de réversibilité.',demo:true},
+      {id:'d3',cat:'bio',kind:'Bilan allergologique',titre:'Bilan allergologique sanguin',date:addDays(t,-60),auteur:'Laboratoire de biologie',note:'IgE spécifiques graminées positives.',demo:true},
+      {id:'d4',cat:'ordo',kind:'Ordonnance',titre:"Traitement de l'asthme",date:addDays(t,-40),fin:addDays(t,24),auteur:'Dr A. Martin',note:'Traitement de fond et traitement de secours.',demo:true}],'demo-j':[]},
+    edu:{},notified:{}};
+}
+function demoJournal(best){
+  const r=rng(42),out=[];
+  for(let i=42;i>=1;i--){
+    const date=addDays(today(),-i);
+    const grass=Math.round(Math.max(0,(Math.sin(i/5)+1)*30+(r()-.5)*30));
+    const birch=Math.round(r()*15),pm25=Math.round(6+r()*28),tmin=Math.round(4+r()*10),tmax=tmin+Math.round(6+r()*8),storm=r()<.1;
+    const env={pollen:{alder:0,birch,grass,mugwort:Math.round(r()*4),olive:0,ragweed:0},pm25,o3:Math.round(50+r()*60),no2:Math.round(10+r()*25),aqi:Math.round(15+pm25*1.2+r()*10),tmin,tmax,hum:Math.round(55+r()*35),storm,demo:true};
+    const risk=grass/22-0.9+(storm&&grass>20?1.5:0)+pm25/60+(r()-.5)*1.2;
+    const sym=Math.max(0,Math.min(3,Math.round(risk)));
+    const night=sym>=2&&r()<.6?(sym===3?2:1):0;
+    const puffs=sym===0?0:Math.round(sym*1.3+r());
+    const dep=Math.round(best*(0.96-sym*0.11+(r()-.5)*0.06)/10)*10;
+    const dep2=r()<.7?Math.round(best*(0.98-sym*0.1+(r()-.5)*0.06)/10)*10:null;
+    out.push({date,sym,night,puffs,limit:sym>=2&&r()<.5,dep,dep2,note:'',env});
+  }
+  return out;
+}
+
+/* ===================== fichiers joints (IndexedDB) ===================== */
+const memFiles={};
+const IDB={p:null,
+  open(){if(this.p)return this.p;this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('asthmappli',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});return this.p;},
+  async tx(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('files',mode);const st=t.objectStore('files');const rq=fn(st);t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);});},
+  async put(id,blob){try{await this.tx('readwrite',s=>s.put(blob,id));}catch(e){memFiles[id]=blob;}},
+  async get(id){try{const v=await this.tx('readonly',s=>s.get(id));return v||memFiles[id]||null;}catch(e){return memFiles[id]||null;}},
+  async del(id){delete memFiles[id];try{await this.tx('readwrite',s=>s.delete(id));}catch(e){}}};
+
+/* ===================== données environnementales ===================== */
+const AQV=TAXA.map(t=>t.k+'_pollen').concat(['pm2_5','ozone','nitrogen_dioxide','european_aqi']).join(',');
+async function getJSON(u){const r=await fetch(u);const j=await r.json().catch(()=>null);if(!r.ok||!j||j.error)throw new Error((j&&j.reason)||('HTTP '+r.status));return j;}
+async function fetchEnv(lat,lon,start,end){
+  const q=`latitude=${lat}&longitude=${lon}&timezone=Europe%2FParis&start_date=${start}&end_date=${end}`;
+  const [aq,w]=await Promise.all([
+    getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&hourly=${AQV}`),
+    getJSON(`https://api.open-meteo.com/v1/forecast?${q}&hourly=temperature_2m,relative_humidity_2m,weather_code`)]);
+  const B={};const b=d=>B[d]||(B[d]={pollen:{},pm:[],o3:[],no2:[],aqi:[],t:[],h:[],wc:[]});
+  const H=aq.hourly||{};
+  (H.time||[]).forEach((ts,i)=>{const x=b(ts.slice(0,10));
+    TAXA.forEach(t=>{const v=(H[t.k+'_pollen']||[])[i];if(v!=null)x.pollen[t.k]=Math.max(x.pollen[t.k]??0,v);});
+    [['pm','pm2_5'],['o3','ozone'],['no2','nitrogen_dioxide'],['aqi','european_aqi']].forEach(([k,n])=>{const v=(H[n]||[])[i];if(v!=null)x[k].push(v);});});
+  const W=w.hourly||{};
+  (W.time||[]).forEach((ts,i)=>{const x=b(ts.slice(0,10));const t=(W.temperature_2m||[])[i],h=(W.relative_humidity_2m||[])[i],c=(W.weather_code||[])[i];
+    if(t!=null)x.t.push(t);if(h!=null)x.h.push(h);if(c!=null)x.wc.push(c);});
+  const out={};
+  Object.entries(B).forEach(([d,x])=>{const pollen={};TAXA.forEach(t=>pollen[t.k]=x.pollen[t.k]!=null?round(x.pollen[t.k],1):null);
+    out[d]={pollen,pm25:round(mean(x.pm),1),o3:x.o3.length?round(Math.max(...x.o3)):null,no2:round(mean(x.no2),1),aqi:x.aqi.length?round(Math.max(...x.aqi)):null,
+      tmin:x.t.length?round(Math.min(...x.t),1):null,tmax:x.t.length?round(Math.max(...x.t),1):null,hum:round(mean(x.h)),storm:x.wc.length?x.wc.some(c=>c>=95):null};});
+  return out;
+}
+const envCache={};
+async function forecastFor(p){
+  const k=p.commune.code+'|'+today();const c=envCache[k];if(c&&Date.now()-c.ts<36e5)return c.data;
+  const {lat,lon}=p.commune;
+  const [e,w]=await Promise.allSettled([fetchEnv(lat,lon,addDays(today(),-1),addDays(today(),2)),
+    getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=Europe%2FParis&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3`)]);
+  if(e.status==='rejected'&&w.status==='rejected')throw e.reason;
+  const data={E:e.status==='fulfilled'?e.value:{},W:w.status==='fulfilled'?w.value:null};
+  envCache[k]={ts:Date.now(),data};return data;
+}
+
+/* ===================== alertes ===================== */
+function alertsFor(p,E){
+  const res=[],child=isChild(p);
+  [0,1,2].forEach(i=>{const d=addDays(today(),i),e=E[d];if(!e)return;const when=["Aujourd'hui",'Demain','Après-demain'][i];
+    const trig=(p.sens||[]).map(k=>TAXA.find(t=>t.k===k)).filter(t=>t&&level(t,e.pollen[t.k])>=(p.seuil??1));
+    if(trig.length)res.push({sev:'warn',day:i,title:`${when} : ${trig.map(t=>t.label.toLowerCase()+' '+LEVELS[level(t,e.pollen[t.k])].toLowerCase()).join(', ')}`,
+      text:child?"Mettez le traitement de secours dans le cartable et prévenez l'école si un PAI existe. Limitez les jeux prolongés dans l'herbe ; au retour, rincez-lui le visage et les cheveux.":"Gardez votre traitement de secours sur vous. Aérez tôt le matin ou tard le soir, rincez-vous le visage et les cheveux en rentrant."});
+    const al=aqiLevel(e.aqi);
+    if(al>=3)res.push({sev:'warn',day:i,title:`${when} : qualité de l'air ${AQI_L[al].toLowerCase()}`,text:child?"Évitez que votre enfant fasse des efforts intenses dehors, surtout l'après-midi et près des grands axes.":"Évitez les efforts intenses dehors, surtout l'après-midi et près des grands axes."});
+    else if(al===2)res.push({sev:'info',day:i,title:`${when} : qualité de l'air dégradée`,text:"Une gêne est possible lors d'un effort prolongé en extérieur."});
+    const anyPollen=TAXA.some(t=>level(t,e.pollen[t.k])>=1);
+    if(e.storm&&anyPollen)res.push({sev:'warn',day:i,title:`${when} : orage avec pollens dans l'air`,text:"Risque d'asthme d'orage. Restez à l'intérieur, fenêtres fermées, pendant l'orage et juste après."});
+    else if(e.storm)res.push({sev:'info',day:i,title:`${when} : orage annoncé`,text:"Peu de pollens annoncés : le risque d'asthme d'orage est faible."});
+    if(e.tmin!=null&&e.tmin<=0)res.push({sev:'info',day:i,title:`${when} : air froid (min ${Math.round(e.tmin)} °C)`,text:"L'air froid et sec irrite les bronches : couvrez le nez et la bouche avec une écharpe et échauffez-vous progressivement."});
+    const prev=E[addDays(d,-1)];
+    if(prev&&e.tmax!=null&&prev.tmax!=null&&Math.abs(e.tmax-prev.tmax)>=8)res.push({sev:'info',day:i,title:`${when} : écart de température de ${Math.round(Math.abs(e.tmax-prev.tmax))} °C`,text:'Les changements brusques de température peuvent favoriser les symptômes.'});
+  });
+  return res;
+}
+function maybeNotify(p,alerts){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const w=alerts.filter(a=>a.sev==='warn'&&a.day<=1);if(!w.length)return;
+  const k=p.id+'|'+today();if(S.notified[k])return;S.notified[k]=1;save();
+  try{new Notification('Asthm@ppli · '+p.nom,{body:w.map(a=>a.title).join('\n')});}catch(e){}
+}
+
+/* ===================== rendu général ===================== */
+const VIEWS={dash:vDash,controle:vControle,journal:vJournal,docs:vDocs,edu:vEdu};
+function render(){
+  const p=prof();
+  $('#profileSel').innerHTML=S.profiles.map(x=>`<option value="${x.id}" ${x.id===(p&&p.id)?'selected':''}>${esc(x.nom)}${x.type==='jeune'?' (jeune)':''}</option>`).join('');
+  $('#profileSel').hidden=!S.profiles.length;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
+  const v=$('#view');v.innerHTML='';
+  if(!p){v.innerHTML=`<section class="hero">${scene()}<div class="hero-in"><h1>Bienvenue sur Asthm@ppli</h1><p>Créez un profil pour commencer.</p><div><button class="btn primary" id="first">Créer un profil</button></div></div></section>`;$('#first').onclick=()=>openProfileForm('new');return;}
+  (VIEWS[S.tab]||vDash)(v,p);
+  v.insertAdjacentHTML('beforeend',`<footer><div>Pollens et qualité de l'air : modèle CAMS ENSEMBLE (Copernicus) via Open-Meteo, maille d'environ 11 km. Météo : Open-Meteo. Communes : geo.api.gouv.fr.</div><div>Prototype pédagogique : ne remplace pas l'avis d'un soignant. Urgence : <b>15</b> ou <b>112</b>.</div><div>Toutes les données restent dans ce navigateur.</div></footer>`);
+}
+$('#profileSel').onchange=e=>{S.active=e.target.value;save();render();};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.tab;save();render();window.scrollTo({top:0});};
+$('#gear').onclick=()=>openSettings();
+$('#view').addEventListener('click',e=>{
+  const s=e.target.closest('[data-sub]');
+  if(s){const [k,val]=s.dataset.sub.split(':');S.sub[k]=val;save();render();return;}
+  const g=e.target.closest('[data-go]');
+  if(g){const [tab,sub]=g.dataset.go.split(':');S.tab=tab;if(sub)S.sub[tab]=sub;save();render();window.scrollTo({top:0});}
+});
+const subtabs=(key,items)=>{const cur=S.sub[key]||items[0][0];return `<div class="subtabs" role="tablist">${items.map(([k,l])=>`<button role="tab" data-sub="${key}:${k}" aria-selected="${k===cur}">${l}</button>`).join('')}</div>`;};
+const curSub=(key,items)=>{const c=S.sub[key];return items.some(i=>i[0]===c)?c:items[0][0];};
+const demoNote=p=>p&&p.demo?'<span class="demo-flag">Profil d\'exemple</span>':'';
+const seg=(name,opts,val)=>`<div class="seg" role="radiogroup">${opts.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}" ${String(val)===String(v)?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
+function armConfirm(btn,label,fn){btn.onclick=()=>{if(btn.dataset.armed){fn();return;}btn.dataset.armed='1';const o=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent=o;}},4000);};}
+const greetName=p=>isChild(p)?(first(S.user.prenom)||'à vous'):first(p.nom);
+const modeLabel=p=>p.type==='enfant'?`Mode parent · vous suivez ${esc(p.nom)}${p.age?`, ${p.age} ans`:''}`:p.type==='jeune'?`Profil jeune${p.age?` · ${p.age} ans`:''}`:'Profil adulte';
+
+/* ===================== fenêtre modale ===================== */
+function openModal(html,onOpen){const m=$('#modal');$('#sheet').innerHTML=html;m.hidden=false;document.body.style.overflow='hidden';if(onOpen)onOpen($('#sheet'));const f=$('#sheet').querySelector('button,input,select');if(f)f.focus();}
+function closeModal(){$('#modal').hidden=true;$('#sheet').innerHTML='';document.body.style.overflow='';}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
+
+/* ===================== 1. Tableau de bord ===================== */
+function vDash(v,p){
+  const child=isChild(p),list=L(S.journal,p),te=list.find(x=>x.date===today());
+  const tests=L(S.tests,p),last=tests[tests.length-1],ago=last?daysBetween(last.date,today()):null;
+  v.innerHTML=`
+  <section class="hero">${scene()}
+    <div class="hero-in">
+      <div class="hero-top">
+        <div><p class="eyebrow">${fmtLong(today())}</p><h1>Bonjour ${esc(greetName(p))}</h1><span class="modechip">${modeLabel(p)}</span> ${demoNote(p)}</div>
+        <div class="now" id="now" aria-live="polite"><span class="small">Météo…</span></div>
+      </div>
+      ${p.commune?`<p class="place">${IC.pin}${esc(p.commune.nom)}</p>`:''}
+    </div>
+  </section>
+  ${p.commune?`<section><h2>Alertes</h2><div id="alerts" class="status">Chargement des prévisions…</div></section>
+  <section><h2>Prévisions sur 3 jours</h2><div id="fc" class="fcgrid"><div class="status">Chargement…</div></div>
+    <details><summary>Détail des pollens et de la qualité de l'air</summary><div id="fctable" class="tablebox" style="margin-top:10px"></div>
+    <p class="small muted" style="margin-top:6px"><span class="tracked"></span>pollens suivis pour ce profil. Maximum horaire de la journée en grains/m³, seuils indicatifs. Qualité de l'air : indice européen.</p></details></section>`
+  :`<section class="card"><h3>Ajoutez votre commune</h3><p>Elle permet d'afficher la météo, les pollens et les alertes.</p><div><button class="btn primary" id="addCity">Compléter le profil</button></div></section>`}
+  <section class="grid2">
+    <div class="card"><h3>${child?'La journée de '+esc(p.nom):'Ma journée'}</h3>
+      ${te?`<p>Journée notée : score <b class="num">${dayScore(te)}/7</b>${depOf(te)&&p.depBest?` · DEP <b class="num">${depOf(te)}</b> L/min`:''}.</p><div><button class="btn" data-go="controle:jour">Modifier</button></div>`
+        :`<p class="muted">Pas encore notée aujourd'hui. Moins de 30 secondes.</p><div><button class="btn primary" data-go="controle:jour">Noter la journée</button></div>`}</div>
+    <div class="card"><h3>Test de contrôle</h3>
+      ${last?`<p>Dernier test il y a ${ago} jour${ago>1?'s':''} : <b>${(last.kind==='act'?actVerdict(last.score):ginaVerdict(last.score))[0].toLowerCase()}</b>.</p>`:'<p class="muted">Aucun test pour ce profil.</p>'}
+      <div><button class="btn ${!last||ago>=7?'primary':''}" data-go="controle:test">${!last||ago>=7?'Faire le test de la semaine':'Voir'}</button></div></div>
+  </section>
+  <section class="card">
+    <h2>En cas de crise</h2>
+    <div class="sos" aria-label="Numéros d'urgence">
+      <div><b>15</b><span>SAMU : crise d'asthme grave</span></div>
+      <div><b>112</b><span>Urgences, partout en Europe</span></div>
+      <div><b>114</b><span>Par SMS, si vous ne pouvez pas parler</span></div>
+    </div>
+    <p class="muted small">Suivez d'abord le plan d'action remis par ${child?'le médecin de votre enfant':'votre médecin'}.</p>
+    <ol style="margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px">
+      ${child?`<li>Restez calme et rassurez votre enfant. Installez-le assis, le buste légèrement penché en avant.</li>
+      <li>Donnez-lui son traitement de secours${p.secours?` (${esc(p.secours)})`:''}, comme indiqué dans son plan d'action.</li>
+      <li>Restez près de lui et observez sa respiration pendant quelques minutes.</li>
+      <li>S'il ne va pas mieux, ou si un signe de gravité apparaît : appelez le <b>15</b>, puis suivez le plan d'action en attendant les secours.</li>
+      <li>Après la crise, prévenez son médecin ou votre IPA, même si tout va mieux, et notez-la dans son journal.</li>`
+      :`<li>Arrêtez votre activité. Asseyez-vous, le buste légèrement penché en avant, et respirez calmement.</li>
+      <li>Prenez votre traitement de secours${p.secours?` (${esc(p.secours)})`:''}, comme indiqué dans votre plan d'action.</li>
+      <li>Observez votre respiration pendant quelques minutes. Si vous avez un débitmètre, mesurez votre DEP.</li>
+      <li>Si vous n'allez pas mieux, ou si un signe de gravité apparaît : appelez le <b>15</b>, puis suivez votre plan d'action en attendant les secours.</li>
+      <li>Après la crise, prévenez votre médecin ou votre IPA, même si tout va mieux, et notez-la dans votre journal.</li>`}
+    </ol>
+    <div class="alert bad"><strong>Appelez le 15 sans attendre si ${child?'votre enfant':'vous'} :</strong>
+      <span>${child?"a du mal à parler ou à finir une phrase ; a les lèvres ou les ongles bleutés ; se creuse entre les côtes ou au-dessus du sternum en respirant ; est très fatigué, agité ou somnolent ; n'est pas soulagé par son traitement de secours.":"avez du mal à parler ou à finir une phrase ; avez les lèvres ou les ongles bleutés ; êtes très fatigué, agité ou somnolent ; n'êtes pas soulagé par votre traitement de secours, ou seulement très peu de temps."}</span></div>
+  </section>
+  ${child?`<section class="card"><h3>Mode parent : les bons réflexes</h3>
+    <ul style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px">
+      <li>Le traitement de secours et la chambre d'inhalation voyagent avec votre enfant : cartable, sac de sport, centre de loisirs.</li>
+      <li>À l'école, le projet d'accueil individualisé (PAI), établi avec le médecin, précise les gestes en cas de crise.</li>
+      <li>Notez ce que vous observez : toux la nuit, essoufflement en jouant, prises du traitement de secours.</li>
+    </ul></section>`:''}
+  <section class="card"><div class="row between"><div><h3>Notifications</h3><p class="small muted">Une alerte par jour au maximum, pour aujourd'hui et demain. Dans ce prototype, elle n'arrive que lorsque la page est ouverte.</p></div>
+    <div class="row"><button class="btn" id="notifBtn">Activer</button><span id="notifState" class="small muted"></span></div></div></section>`;
+  const ac=$('#addCity');if(ac)ac.onclick=()=>openProfileForm(p.id);
+  bindNotif();
+  if(!p.commune)return;
+  forecastFor(p).then(({E,W})=>{
+    if(S.active!==p.id||S.tab!=='dash')return;
+    // météo actuelle
+    const cur=W&&W.current;
+    $('#now').innerHTML=cur?`${wIcon(cur.weather_code)}<div><b>${Math.round(cur.temperature_2m)}°</b><div class="small">${W_LABEL[wKind(cur.weather_code)]} · vent ${Math.round(cur.wind_speed_10m)} km/h</div></div>`:'<span class="small">Météo indisponible</span>';
+    // alertes
+    const al=alertsFor(p,E);maybeNotify(p,al);
+    $('#alerts').className='';
+    $('#alerts').innerHTML=Object.keys(E).length?(al.length?`<div style="display:flex;flex-direction:column;gap:8px">${al.map(a=>`<div class="alert ${a.sev}"><strong>${esc(a.title)}</strong><span>${esc(a.text)}</span></div>`).join('')}</div>`
+      :`<div class="alert good"><strong>Pas d'alerte pour les 3 prochains jours</strong><span>Aucun seuil choisi n'est dépassé.</span></div>`):'<div class="alert info"><strong>Pollens et qualité de l\'air indisponibles</strong><span>Réessayez plus tard.</span></div>';
+    // cartes jour
+    const days=[0,1,2].map(i=>addDays(today(),i));
+    $('#fc').innerHTML=days.map((d,i)=>{const e=E[d];const dl=W&&W.daily;const k=dl?dl.time.indexOf(d):-1;
+      const tracked=(p.sens||[]).map(x=>TAXA.find(t=>t.k===x)).filter(Boolean);
+      const pool=(tracked.length?tracked:TAXA).filter(t=>e&&e.pollen[t.k]!=null).sort((a,b)=>level(b,e.pollen[b.k])-level(a,e.pollen[a.k]))[0];
+      return `<div class="fcday"><span class="d">${['Aujourd\'hui','Demain','Après-dem.'][i]}</span>
+        ${k>=0?wIcon(dl.weather_code[k]):wIcon(null)}
+        <span class="t">${k>=0?`${Math.round(dl.temperature_2m_max[k])}° <span class="muted">${Math.round(dl.temperature_2m_min[k])}°</span>`:'—'}</span>
+        ${k>=0&&dl.precipitation_probability_max&&dl.precipitation_probability_max[k]!=null?`<span class="small muted">Pluie ${dl.precipitation_probability_max[k]} %</span>`:''}
+        ${pool?`<span class="small">${pool.label}</span>${pchip(pool,e.pollen[pool.k])}`:''}
+        ${e?`<span class="small">Air</span>${aqiChip(e.aqi)}`:''}
+        ${e&&e.storm?'<span class="chip l2">Orage</span>':''}</div>`;}).join('');
+    // tableau détaillé
+    const cell=fn=>days.map(d=>`<td>${E[d]?fn(E[d]):'—'}</td>`).join('');
+    $('#fctable').innerHTML=`<table><thead><tr><th></th>${days.map((d,i)=>`<th>${['Auj.','Demain','Après-dem.'][i]}</th>`).join('')}</tr></thead><tbody>
+      ${TAXA.map(t=>`<tr><td class="lab ${(p.sens||[]).includes(t.k)?'tracked':''}">${t.label}</td>${cell(e=>pchip(t,e.pollen[t.k]))}</tr>`).join('')}
+      <tr><td class="lab">Qualité de l'air</td>${cell(e=>aqiChip(e.aqi))}</tr>
+      <tr><td class="lab">PM2,5 (moy.)</td>${cell(e=>e.pm25==null?'—':`<span class="num">${e.pm25} µg/m³</span>`)}</tr>
+      <tr><td class="lab">Ozone (max)</td>${cell(e=>e.o3==null?'—':`<span class="num">${e.o3} µg/m³</span>`)}</tr>
+      <tr><td class="lab">Humidité</td>${cell(e=>e.hum==null?'—':`<span class="num">${e.hum} %</span>`)}</tr>
+    </tbody></table>`;
+  }).catch(err=>{
+    if(!$('#alerts'))return;
+    $('#now').innerHTML='<span class="small">Météo indisponible</span>';
+    $('#alerts').innerHTML=`<div class="alert info"><strong>Prévisions indisponibles</strong><span>Le service n'a pas répondu (${esc(err.message)}). Vérifiez la connexion puis rechargez la page.</span></div>`;
+    $('#fc').innerHTML='<div class="status">Aucune donnée.</div>';
+  });
+}
+function bindNotif(){
+  const b=$('#notifBtn'),s=$('#notifState');if(!b)return;
+  if(!('Notification' in window)){b.disabled=true;s.textContent='Non disponible dans ce navigateur.';return;}
+  const upd=()=>{s.textContent=Notification.permission==='granted'?'Activées':Notification.permission==='denied'?'Refusées dans les réglages du navigateur':'';b.hidden=Notification.permission==='granted';};
+  upd();b.onclick=()=>Notification.requestPermission().then(upd);
+}
+
+/* ===================== 2. Mon auto-contrôle ===================== */
+const dayScore=e=>e.sym+e.night+(e.puffs>=1?1:0)+(e.puffs>=3?1:0)+(e.limit?1:0); // 0 à 7
+const depOf=e=>{const a=[e.dep,e.dep2].filter(x=>x!=null&&!isNaN(x));return a.length?Math.max(...a):null;};
+const zoneOf=(v,best)=>{const r=v/best;return r>=.8?0:r>=.5?1:2;};
+const ZONES=[['Zone verte','Continuez votre traitement habituel.'],['Zone orange',"Appliquez la zone orange de votre plan d'action et surveillez-vous. Si cela ne s'améliore pas, contactez votre médecin ou votre IPA."],['Zone rouge',"Prenez votre traitement de secours selon votre plan d'action et appelez le 15."]];
+const ACT_Q=[
+  ["Sur les 4 dernières semaines, à quelle fréquence l'asthme a-t-il limité vos activités (travail, études, maison) ?",['Tout le temps','Très souvent','Parfois','Rarement','Jamais']],
+  ["Sur cette période, à quelle fréquence avez-vous été essoufflé(e) ?",["Plus d'une fois par jour",'Une fois par jour','3 à 6 fois par semaine','1 ou 2 fois par semaine','Jamais']],
+  ["Combien de fois des symptômes (sifflements, toux, oppression, essoufflement) vous ont-ils réveillé(e) la nuit ou plus tôt que prévu le matin ?",['4 nuits ou plus par semaine','2 ou 3 nuits par semaine','1 fois par semaine','1 ou 2 fois en tout','Jamais']],
+  ["À quelle fréquence avez-vous utilisé votre traitement de secours ?",['3 fois par jour ou plus','1 ou 2 fois par jour','2 ou 3 fois par semaine','1 fois par semaine ou moins','Jamais']],
+  ["Comment évaluez-vous le contrôle de votre asthme ?",['Pas contrôlé du tout','Mal contrôlé','Un peu contrôlé','Bien contrôlé','Totalement contrôlé']]];
+const gQ=c=>[`${c?'Votre enfant a-t-il eu':'Avez-vous eu'} des symptômes dans la journée plus de deux fois par semaine ?`,`${c?"S'est-il réveillé":'Vous êtes-vous réveillé(e)'} la nuit à cause de l'asthme ?`,`${c?'A-t-il eu besoin':'Avez-vous eu besoin'} du traitement de secours plus de deux fois par semaine (hors prise avant le sport) ?`,`${c?'Ses activités (jeux, sport, école) ont-elles':'Vos activités ont-elles'} été limitées par l'asthme ?`];
+const actVerdict=s=>s>=20?['Asthme bien contrôlé','ok']:s>=16?['Asthme insuffisamment contrôlé','warn']:['Asthme très mal contrôlé','bad'];
+const ginaVerdict=s=>s===0?['Asthme bien contrôlé','ok']:s<=2?['Asthme partiellement contrôlé','warn']:['Asthme non contrôlé','bad'];
+const CTRL_TABS=[['jour','Ma journée'],['dep','Mon DEP'],['test','Test de contrôle']];
+function pagehead(icon,title,p,sub){return `<div class="pagehead">${icon}<div><h2>${title}</h2><p class="small muted">${sub||esc(p.nom)+(isChild(p)?' · mode parent':'')} ${demoNote(p)}</p></div></div>`;}
+const PH_IC={
+  controle:'<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--accent-soft)"/><path d="M11 28a11 11 0 1 1 22 0" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M22 28l6-7" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>',
+  journal:'<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--leaf-soft)"/><path d="M13 30l6-8 5 5 7-11" fill="none" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  docs:'<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--accent-soft)"/><path d="M14 13h11l5 5v14H14z" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 23h8M18 27h8" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  edu:'<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--leaf-soft)"/><path d="M13 31c0-10 6-17 18-18-1 12-8 18-18 18z" fill="var(--leaf)"/><path d="M13 31c4-5 7-8 12-12" stroke="var(--surface)" stroke-width="2" fill="none"/></svg>',
+};
+function vControle(v,p){
+  const sub=curSub('controle',CTRL_TABS);
+  v.innerHTML=`${pagehead(PH_IC.controle,'Mon auto-contrôle',p)}${subtabs('controle',CTRL_TABS)}<div id="sv" style="display:flex;flex-direction:column;gap:18px"></div>`;
+  ({jour:ctrlJour,dep:ctrlDep,test:ctrlTest})[sub]($('#sv'),p);
+}
+function entryFor(p,d){return L(S.journal,p).find(x=>x.date===d);}
+function upsertEntry(p,date,patch){const list=L(S.journal,p);let rec=list.find(x=>x.date===date);
+  if(!rec){rec={date,sym:0,night:0,puffs:0,limit:false,dep:null,dep2:null,note:''};list.push(rec);list.sort((a,b)=>a.date<b.date?-1:1);}
+  Object.assign(rec,patch);save();return rec;}
+async function attachEnv(p,rec){
+  if(!p.commune||daysBetween(rec.date,today())>90||(rec.env&&!rec.env.demo&&rec.date!==today()))return false;
+  try{const E=await fetchEnv(p.commune.lat,p.commune.lon,rec.date,rec.date);rec.env=E[rec.date]||null;save();return true;}catch(e){return false;}
+}
+function ctrlJour(v,p){
+  const d=S.jdate&&S.jdate<=today()?S.jdate:today();
+  const e=entryFor(p,d)||{sym:0,night:0,puffs:0,limit:false,note:''};
+  const child=isChild(p);
+  v.innerHTML=`<section class="card">
+    <h3>Comment s'est passée la journée${child?' de '+esc(p.nom):''} ?</h3>
+    <form id="jf" style="display:flex;flex-direction:column;gap:14px">
+      <div class="field"><label class="lbl" for="jdate">Date</label><input type="date" id="jdate" name="date" value="${d}" max="${today()}"></div>
+      <div class="field"><span class="lbl">Symptômes dans la journée (toux, sifflements, essoufflement)</span>${seg('sym',[[0,'Aucun'],[1,'Légers'],[2,'Gênants'],[3,'Forts']],e.sym)}</div>
+      <div class="field"><span class="lbl">Réveils la nuit à cause de l'asthme</span>${seg('night',[[0,'Aucun'],[1,'Un'],[2,'Plusieurs']],e.night)}</div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="jpuffs">Prises du traitement de secours</label><input id="jpuffs" type="number" name="puffs" min="0" max="30" value="${e.puffs}" inputmode="numeric"></div>
+        <div class="field"><span class="lbl">Activités limitées</span>${seg('limit',[['0','Non'],['1','Oui']],e.limit?'1':'0')}</div>
+      </div>
+      <div class="field"><label class="lbl" for="jnote">Note libre</label><textarea id="jnote" name="note" placeholder="Ex. ménage avec poussière, rhume, chat chez des amis…">${esc(e.note)}</textarea></div>
+      <div class="row"><button class="btn primary" type="submit">Enregistrer la journée</button><span id="jst" class="status"></span></div>
+    </form></section>
+  <section><h3>Les 7 derniers jours</h3>${weekStrip(p)}
+    <p class="small muted">Score du jour sur 7 : symptômes, réveils, recours au traitement de secours, activité limitée. L'historique complet est dans « Mon journal ».</p></section>`;
+  $('#jdate').onchange=ev=>{S.jdate=ev.target.value;render();};
+  v.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{S.jdate=b.dataset.day;render();});
+  $('#jf').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target);const date=f.get('date');
+    if(!date||date>today()){$('#jst').textContent="Choisissez aujourd'hui ou une date passée.";return;}
+    const rec=upsertEntry(p,date,{sym:+f.get('sym'),night:+f.get('night'),puffs:Math.max(0,+f.get('puffs')||0),limit:f.get('limit')==='1',note:String(f.get('note')||'').trim()});
+    $('#jst').textContent='Enregistré. Récupération de l\'air et de la météo…';
+    const ok=await attachEnv(p,rec);
+    $('#jst').textContent=ok?'Enregistré, avec l\'air et la météo du jour.':'Enregistré.';
+    S.jdate=date;setTimeout(()=>{if(S.tab==='controle')render();},900);};
+}
+function weekStrip(p){
+  const days=Array.from({length:7},(_,i)=>addDays(today(),i-6));
+  return `<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">${days.map(d=>{const e=entryFor(p,d);const sc=e?dayScore(e):null;
+    const c=sc==null?'lx':sc===0?'l0':sc<=2?'l1':sc<=4?'l2':'l3';
+    return `<button data-day="${d}" class="chip ${c}" style="flex-direction:column;align-items:center;border:0;border-radius:12px;padding:8px 2px;cursor:pointer;font:inherit"><span class="small">${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short'})}</span><b class="num">${sc==null?'–':sc}</b></button>`;}).join('')}</div>`;
+}
+function ctrlDep(v,p){
+  const child=isChild(p);
+  const d=S.ddate&&S.ddate<=today()?S.ddate:today();
+  const e=entryFor(p,d)||{};
+  const list=L(S.journal,p).filter(x=>depOf(x)!=null);
+  const lastE=list[list.length-1];
+  v.innerHTML=`
+  ${child&&p.age&&p.age<6?'<div class="alert info"><strong>Le DEP se mesure en général à partir de 6 ans.</strong><span>Demandez conseil au médecin de votre enfant.</span></div>':''}
+  <section class="card">
+    <div class="row between"><h3>Meilleure valeur personnelle</h3>${p.depBest?`<span class="num">${p.depBest} L/min</span>`:''}</div>
+    <p class="small muted">Valeur notée par ${child?'le médecin de votre enfant':'votre médecin'}, ou la meilleure mesure obtenue sur 2 à 3 semaines quand l'asthme va bien. Elle sert de référence aux zones.</p>
+    <form id="bf" class="row"><label class="small" for="best">L/min</label><input id="best" type="number" min="60" max="900" inputmode="numeric" value="${p.depBest||''}" style="width:120px"><button class="btn" type="submit">${p.depBest?'Modifier':'Enregistrer'}</button></form>
+  </section>
+  ${p.depBest&&lastE?(()=>{const val=depOf(lastE),z=zoneOf(val,p.depBest);return `<section class="zone z${z}"><div><span class="big">${val}</span><div class="small">L/min · ${Math.round(val/p.depBest*100)} %</div></div><div><b>${ZONES[z][0]}</b> · ${fmtDate(lastE.date)}<div class="small">${ZONES[z][1]}</div></div></section>`;})():''}
+  <section class="card">
+    <h3>Noter une mesure</h3>
+    <p class="small muted">Debout, soufflez 3 fois d'un coup sec et notez la meilleure des trois. Toujours au même moment de la journée.</p>
+    <form id="df" class="grid2">
+      <div class="field"><label class="lbl" for="ddate">Date</label><input id="ddate" type="date" name="date" value="${d}" max="${today()}"></div>
+      <div class="field"><label class="lbl" for="dm">Matin (L/min)</label><input id="dm" type="number" name="dep" min="50" max="900" inputmode="numeric" value="${e.dep??''}"></div>
+      <div class="field"><label class="lbl" for="ds">Soir (L/min)</label><input id="ds" type="number" name="dep2" min="50" max="900" inputmode="numeric" value="${e.dep2??''}"></div>
+      <div class="row"><button class="btn primary" type="submit">Enregistrer</button><span id="dst" class="status"></span></div>
+    </form>
+  </section>
+  <section><h3>30 derniers jours</h3>${p.depBest?depChart(p,30):'<p class="muted">Indiquez votre meilleure valeur pour voir les zones.</p>'}</section>`;
+  $('#bf').onsubmit=ev=>{ev.preventDefault();const b=+$('#best').value;if(!(b>=60&&b<=900))return;p.depBest=b;save();render();};
+  $('#ddate').onchange=ev=>{S.ddate=ev.target.value;render();};
+  $('#df').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target);const date=f.get('date');
+    const dep=f.get('dep')?+f.get('dep'):null,dep2=f.get('dep2')?+f.get('dep2'):null;
+    if(dep==null&&dep2==null){$('#dst').textContent='Saisissez au moins une mesure.';return;}
+    const rec=upsertEntry(p,date,{dep,dep2});$('#dst').textContent='Enregistré.';attachEnv(p,rec);
+    S.ddate=date;setTimeout(()=>{if(S.tab==='controle')render();},500);};
+}
+function depChart(p,n){
+  const best=p.depBest;const days=Array.from({length:n},(_,i)=>addDays(today(),i-n+1));
+  const pts=days.map((d,i)=>{const e=entryFor(p,d);const v=e?depOf(e):null;return v==null?null:{i,v,d};}).filter(Boolean);
+  if(!pts.length)return '<p class="muted">Aucune mesure sur la période.</p>';
+  const W=600,H=220,pl=56,pr=12,pt=12,pb=34,top=Math.max(best*1.1,...pts.map(x=>x.v))*1.02;
+  const x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>pt+(1-v/top)*(H-pt-pb);
+  const band=(lo,hi,c)=>`<rect x="${pl}" y="${y(hi)}" width="${W-pl-pr}" height="${y(lo)-y(hi)}" fill="var(--${c})" opacity=".8"/>`;
+  return `<div class="tablebox" style="padding:8px"><svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Évolution du débit expiratoire de pointe">
+    ${band(0,best*.5,'bad-bg')}${band(best*.5,best*.8,'warn-bg')}${band(best*.8,top,'ok-bg')}
+    ${[.5,.8,1].map(r=>`<line x1="${pl}" x2="${W-pr}" y1="${y(best*r)}" y2="${y(best*r)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(best*r)+4}" text-anchor="end">${Math.round(best*r)}</text>`).join('')}
+    <polyline points="${pts.map(q=>`${x(q.i)},${y(q.v)}`).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    ${pts.map((q,k)=>`<circle cx="${x(q.i)}" cy="${y(q.v)}" r="${k===pts.length-1?5:3}" fill="var(--accent)"/>`).join('')}
+    <text x="${pl}" y="${H-8}">${days[0].slice(8)}/${days[0].slice(5,7)}</text><text x="${W-pr}" y="${H-8}" text-anchor="end">${days[n-1].slice(8)}/${days[n-1].slice(5,7)}</text>
+  </svg><p class="small muted" style="margin:4px 0 0">Meilleure mesure du jour, en L/min. Bandes : verte ≥ 80 %, orange 50 à 80 %, rouge &lt; 50 % de ${best} L/min.</p></div>`;
+}
+function ctrlTest(v,p){
+  const child=isChild(p),tests=L(S.tests,p),kind=child?'gina':'act';
+  const last=tests[tests.length-1],ago=last?daysBetween(last.date,today()):null;
+  const jg=journalGina(L(S.journal,p));
+  v.innerHTML=`
+  <p class="muted">${last?`Dernier test il y a ${ago} jour${ago>1?'s':''}. `:''}${!last||ago>=7?'<b>Un test par semaine</b> permet de suivre l\'évolution et de la montrer à votre soignant.':`Prochain test dans ${7-ago} jour${7-ago>1?'s':''}.`}</p>
+  <section class="card">
+    <h3>${kind==='act'?'Test de contrôle de l\'asthme (5 questions)':'Critères de contrôle (4 questions)'}</h3>
+    <form id="cf" style="display:flex;flex-direction:column;gap:16px">
+      ${kind==='act'?ACT_Q.map(([q,o],i)=>`<div class="field"><span class="lbl">${i+1}. ${q}</span>${seg('q'+i,o.map((l,j)=>[j+1,l]),'')}</div>`).join('')
+        :gQ(child).map((q,i)=>`<div class="field"><span class="lbl">${i+1}. ${q}</span>${seg('q'+i,[[1,'Oui'],[0,'Non']],'')}</div>`).join('')}
+      <div class="row"><button class="btn primary" type="submit">Voir le résultat</button><span id="cst" class="status"></span></div>
+    </form>
+    <div id="cres"></div>
+    <p class="small muted">${kind==='act'?"Questions reformulées à partir de la structure de l'Asthma Control Test (score de 5 à 25 ; 20 et plus = contrôlé). Formulation non validée : pour un usage clinique, utiliser la version française officielle, diffusée sous licence.":"Critères de contrôle des symptômes sur 4 semaines définis par la GINA (0 = bien contrôlé, 1 ou 2 = partiellement, 3 ou 4 = non contrôlé). Formulation propre à ce prototype."}</p>
+  </section>
+  ${jg?`<section class="card"><h3>Ce que dit le journal sur 28 jours</h3><p class="small muted">Estimation à partir de ${jg.n} journées saisies, avec les critères GINA.</p>
+    <ul style="margin:0;padding-left:1.2em">${gQ(child).map((q,i)=>`<li>${q.replace(' ?','')} : <b>${jg.a[i]?'oui':'non'}</b></li>`).join('')}</ul>
+    <p><span class="badge" style="background:var(--${ginaVerdict(jg.score)[1]}-bg);color:var(--${ginaVerdict(jg.score)[1]})">${ginaVerdict(jg.score)[0]}</span></p></section>`:''}`;
+  $('#cf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const n=kind==='act'?5:4;const ans=[];
+    for(let i=0;i<n;i++){const x=f.get('q'+i);if(x==null){$('#cst').textContent=`Répondez à la question ${i+1}.`;return;}ans.push(+x);}
+    const score=ans.reduce((s,x)=>s+x,0);const [lab,c]=kind==='act'?actVerdict(score):ginaVerdict(score);
+    const t={date:today(),kind,score};const i=tests.findIndex(x=>x.date===t.date&&x.kind===kind);if(i>=0)tests[i]=t;else tests.push(t);save();
+    $('#cst').textContent='';
+    $('#cres').innerHTML=`<div class="alert ${c==='ok'?'good':c==='warn'?'warn':'bad'}"><span class="verdict">${lab}</span><span class="num">Score ${score}${kind==='act'?' / 25':' / 4'}</span>
+      <span>${c==='ok'?'Continuez votre traitement de fond tel que prescrit.':c==='warn'?'Parlez-en à votre médecin ou à votre IPA au prochain rendez-vous, ou plus tôt si cela dure.':'Prenez rendez-vous rapidement pour réévaluer le traitement. Ne modifiez pas le traitement de fond sans avis médical.'}</span></div>`;};
+}
+function journalGina(list){
+  const from=addDays(today(),-27),w=list.filter(x=>x.date>=from);if(w.length<14)return null;
+  const weeks=w.length/7;
+  const a=[w.filter(x=>x.sym>=1).length/weeks>2,w.some(x=>x.night>=1),w.filter(x=>x.puffs>=1).length/weeks>2,w.some(x=>x.limit)];
+  return {n:w.length,a,score:a.filter(Boolean).length};
+}
+
+/* ===================== 3. Mon journal ===================== */
+const JR_TABS=[['hist','Historique'],['trig','Mes déclencheurs']];
+function vJournal(v,p){
+  const sub=curSub('journal',JR_TABS);
+  v.innerHTML=`${pagehead(PH_IC.journal,'Mon journal',p)}${subtabs('journal',JR_TABS)}<div id="sv" style="display:flex;flex-direction:column;gap:18px"></div>`;
+  (sub==='hist'?jrHist:jrTrig)($('#sv'),p);
+}
+function jrHist(v,p){
+  const n=S.period||30;const from=addDays(today(),-n+1);
+  const list=L(S.journal,p).filter(x=>x.date>=from);
+  const tests=L(S.tests,p);
+  const deps=list.map(depOf).filter(x=>x!=null);
+  const missing=L(S.journal,p).filter(x=>!x.env&&daysBetween(x.date,today())<=90).length;
+  v.innerHTML=`
+  <div class="row between">${seg('period',[[14,'14 jours'],[30,'30 jours'],[90,'90 jours']],n)}
+    ${missing?`<button class="btn ghost sm" id="fill">Compléter l'air et la météo (${missing} j)</button>`:''}</div>
+  <div class="kpi">
+    <div><b>${list.length}</b><span class="small muted">jours notés</span></div>
+    <div><b>${list.filter(x=>dayScore(x)===0).length}</b><span class="small muted">jours sans gêne</span></div>
+    <div><b>${list.reduce((s,x)=>s+(x.puffs||0),0)}</b><span class="small muted">prises de secours</span></div>
+    <div><b>${deps.length&&p.depBest?Math.round(mean(deps)/p.depBest*100)+' %':'—'}</b><span class="small muted">DEP moyen / meilleur</span></div>
+  </div>
+  <section><h3>Score des journées</h3>${scoreChart(p,n)}</section>
+  ${p.depBest&&deps.length?`<section><h3>Souffle (DEP)</h3>${depChart(p,Math.min(n,60))}</section>`:''}
+  <section><h3>Tests de contrôle</h3>
+    ${tests.filter(t=>t.kind==='act').length>=2?actSpark(tests.filter(t=>t.kind==='act')):''}
+    ${tests.length?`<div class="entries">${tests.slice().reverse().map(t=>{const [lab,c]=t.kind==='act'?actVerdict(t.score):ginaVerdict(t.score);
+      return `<div class="entry"><span class="small">${fmtDate(t.date)}</span><span><span class="badge" style="background:var(--${c}-bg);color:var(--${c})">${lab}</span></span><span class="num">${t.kind==='act'?t.score+'/25':t.score+'/4'}</span></div>`;}).join('')}</div>`:'<p class="muted">Aucun test enregistré.</p>'}</section>
+  <section><h3>Jour par jour</h3>
+    ${list.length?`<div class="entries">${list.slice().reverse().map(x=>{const sc=dayScore(x),dv=depOf(x);
+      const top=x.env?TAXA.map(t=>[t,x.env.pollen[t.k]]).filter(([t,v])=>v!=null).sort((a,b)=>level(b[0],b[1])-level(a[0],a[1])||b[1]-a[1])[0]:null;
+      return `<button class="entry" data-edit="${x.date}"><span class="small">${fmtDate(x.date)}</span>
+      <span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="scorebar"><i style="width:${sc/7*100}%"></i></span>
+      <span class="small muted">${[dv?`DEP ${dv}`:'',x.puffs?`${x.puffs} prise${x.puffs>1?'s':''} de secours`:'',x.env?((top&&level(top[0],top[1])>0?`${top[0].label.toLowerCase()} ${LEVELS[level(top[0],top[1])].toLowerCase()}`:'')+(x.env.storm?' · orage':'')):'',x.env&&x.env.demo?'exemple':'',x.note?'« '+esc(x.note.slice(0,40))+' »':''].filter(Boolean).join(' · ')||'—'}</span></span>
+      <span class="num">${sc}/7</span></button>`;}).join('')}</div>`:'<p class="muted">Aucune journée sur la période. Notez vos journées dans « Mon auto-contrôle ».</p>'}
+  </section>`;
+  v.querySelectorAll('input[name="period"]').forEach(r=>r.onchange=()=>{S.period=+r.value;save();render();});
+  v.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{S.jdate=b.dataset.edit;S.tab='controle';S.sub.controle='jour';save();render();window.scrollTo({top:0});});
+  const fill=$('#fill');if(fill)fill.onclick=async()=>{
+    if(!p.commune){fill.textContent='Ajoutez une commune au profil';return;}
+    const todo=L(S.journal,p).filter(x=>!x.env&&daysBetween(x.date,today())<=90);
+    fill.disabled=true;fill.textContent='Récupération…';
+    try{const E=await fetchEnv(p.commune.lat,p.commune.lon,todo[0].date,todo[todo.length-1].date);todo.forEach(x=>x.env=E[x.date]||null);save();render();}
+    catch(e){fill.disabled=false;fill.textContent='Échec, réessayer';}};
+}
+function scoreChart(p,n){
+  const days=Array.from({length:n},(_,i)=>addDays(today(),i-n+1));
+  const W=600,H=190,pl=30,pr=8,pt=12,pb=34,bw=(W-pl-pr)/n;
+  const y=s=>pt+(1-s/7)*(H-pt-pb);
+  const col=s=>s===0?'var(--ok)':s<=2?'var(--mod)':s<=4?'var(--warn)':'var(--bad)';
+  return `<div class="tablebox" style="padding:8px"><svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Score des journées">
+    ${[0,7].map(s=>`<line x1="${pl}" x2="${W-pr}" y1="${y(s)}" y2="${y(s)}" stroke="var(--line)"/><text x="${pl-5}" y="${y(s)+4}" text-anchor="end">${s}</text>`).join('')}
+    ${days.map((d,i)=>{const e=entryFor(p,d);const x0=pl+i*bw+bw*.15,w=Math.max(1,bw*.7);
+      if(!e)return `<rect x="${x0}" y="${y(0)-2}" width="${w}" height="2" fill="var(--line)"/>`;
+      const s=dayScore(e);return `<rect x="${x0}" y="${y(Math.max(s,.25))}" width="${w}" height="${y(0)-y(Math.max(s,.25))}" rx="${Math.min(3,w/2)}" fill="${col(s)}"/>`;}).join('')}
+    <text x="${pl}" y="${H-8}">${days[0].slice(8)}/${days[0].slice(5,7)}</text><text x="${W-pr}" y="${H-8}" text-anchor="end">${days[n-1].slice(8)}/${days[n-1].slice(5,7)}</text>
+  </svg><p class="small muted" style="margin:4px 0 0">0 = journée sans gêne, 7 = journée très difficile. Trait gris : jour non noté.</p></div>`;
+}
+function actSpark(acts){
+  const W=600,H=170,pl=40,pr=10,pt=12,pb=34,data=acts.slice(-12);
+  const x=i=>pl+(data.length===1?0:i*(W-pl-pr)/(data.length-1)),y=s=>pt+(25-s)*(H-pt-pb)/20;
+  return `<div class="tablebox" style="padding:8px"><svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Évolution du score de contrôle">
+    <rect x="${pl}" y="${y(25)}" width="${W-pl-pr}" height="${y(20)-y(25)}" fill="var(--ok-bg)"/>
+    ${[5,15,20,25].map(s=>`<line x1="${pl}" x2="${W-pr}" y1="${y(s)}" y2="${y(s)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(s)+4}" text-anchor="end">${s}</text>`).join('')}
+    <polyline points="${data.map((t,i)=>`${x(i)},${y(t.score)}`).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    ${data.map((t,i)=>`<circle cx="${x(i)}" cy="${y(t.score)}" r="${i===data.length-1?5:3.5}" fill="var(--accent)"/>`).join('')}
+    ${data.map((t,i)=>i===0||i===data.length-1?`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?'start':'end'}">${t.date.slice(8)}/${t.date.slice(5,7)}</text>`:'').join('')}
+  </svg><p class="small muted" style="margin:4px 0 0">Bande verte : zone « contrôlé » (20 à 25).</p></div>`;
+}
+// déclencheurs
+const VARS=[...TAXA.map(t=>({k:t.k,label:'Pollen : '+t.label.toLowerCase(),unit:'gr/m³',get:e=>e.pollen?e.pollen[t.k]:null})),
+  {k:'aqi',label:"Indice de qualité de l'air",unit:'',get:e=>e.aqi},{k:'pm25',label:'Particules fines PM2,5',unit:'µg/m³',get:e=>e.pm25},
+  {k:'o3',label:'Ozone',unit:'µg/m³',get:e=>e.o3},{k:'no2',label:"Dioxyde d'azote",unit:'µg/m³',get:e=>e.no2},
+  {k:'tmin',label:'Température minimale',unit:'°C',get:e=>e.tmin},{k:'hum',label:'Humidité',unit:'%',get:e=>e.hum},
+  {k:'storm',label:'Orage',unit:'',bin:true,get:e=>e.storm==null?null:(e.storm?1:0)},
+  {k:'swing',label:'Écart de température avec la veille',unit:'°C',get:(e,pv)=>pv&&e.tmax!=null&&pv.tmax!=null?Math.abs(e.tmax-pv.tmax):null}];
+function ranks(a){const idx=a.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0]);const r=new Array(a.length);
+  for(let i=0;i<idx.length;){let j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;const avg=(i+j)/2+1;for(let k=i;k<=j;k++)r[idx[k][1]]=avg;i=j+1;}return r;}
+function pearson(x,y){const mx=mean(x),my=mean(y);let n=0,dx=0,dy=0;for(let i=0;i<x.length;i++){n+=(x[i]-mx)*(y[i]-my);dx+=(x[i]-mx)**2;dy+=(y[i]-my)**2;}return dx&&dy?n/Math.sqrt(dx*dy):null;}
+const spearman=(x,y)=>pearson(ranks(x),ranks(y));
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return s*y;}
+const pval=(r,n)=>{const z=Math.abs(r)*Math.sqrt(n-1);return 1-erf(z/Math.SQRT2);};
+const strength=r=>{const a=Math.abs(r);return a<.2?'négligeable':a<.4?'faible':a<.6?'modéré':'fort';};
+function analyse(list){
+  const byDate=Object.fromEntries(list.map(x=>[x.date,x]));
+  return VARS.map(V=>{const xs=[],ys=[];
+    list.forEach(x=>{if(!x.env)return;const pv=byDate[addDays(x.date,-1)];const v=V.get(x.env,pv&&pv.env);if(v==null)return;xs.push(v);ys.push(dayScore(x));});
+    if(xs.length<10)return {V,n:xs.length,r:null};
+    const r=spearman(xs,ys);if(r==null)return {V,n:xs.length,r:null};
+    let thr;const hi=[],lo=[];
+    if(V.bin)thr=.5;else{const s=[...xs].sort((a,b)=>a-b);thr=s[Math.floor(s.length/2)];if(!xs.some(v=>v>thr))thr=s[0];}
+    xs.forEach((v,i)=>(v>thr?hi:lo).push(ys[i]));
+    return {V,n:xs.length,r,p:pval(r,xs.length),thr,hi:mean(hi),lo:mean(lo),nhi:hi.length,nlo:lo.length};});
+}
+function jrTrig(v,p){
+  const list=L(S.journal,p).filter(x=>x.env);
+  const res=analyse(list).filter(a=>a.r!=null).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));
+  const top=res.filter(a=>a.r>0&&a.p<.05&&Math.abs(a.r)>=.3).slice(0,3);
+  const isDemo=list.some(x=>x.env&&x.env.demo);
+  v.innerHTML=`
+  <p class="muted">Asthm@ppli croise le score de chaque journée (0 à 7) avec les pollens, la pollution et la météo de votre commune le même jour.</p>
+  <div class="kpi"><div><b>${list.length}</b><span class="small muted">journées analysables</span></div><div><b>${res.length}</b><span class="small muted">facteurs testés</span></div></div>
+  ${isDemo?'<p class="small"><span class="demo-flag">Données simulées</span> Les journées de ce profil d\'exemple sont générées pour illustrer la méthode.</p>':''}
+  ${list.length<14?`<section class="card"><h3>Encore ${14-list.length} journée${14-list.length>1?'s':''} à noter</h3><p class="muted">L'analyse démarre à 10 journées et devient plus fiable à partir de 14. Notez vos journées chaque soir, de préférence en saison des pollens.</p></section>`:''}
+  ${top.length?`<section class="card"><h3>À discuter avec votre soignant</h3>${top.map(a=>`<div class="alert warn"><strong>${esc(a.V.label)}</strong>
+    <span>${a.V.bin?`Jours d'orage : score moyen <b class="num">${round(a.hi,1)}</b> (${a.nhi} j) contre <b class="num">${round(a.lo,1)}</b> les autres jours (${a.nlo} j).`
+      :`Au-dessus de <span class="num">${round(a.thr,1)} ${a.V.unit}</span> : score moyen <b class="num">${round(a.hi,1)}</b> (${a.nhi} j) contre <b class="num">${round(a.lo,1)}</b> en dessous (${a.nlo} j).`}</span></div>`).join('')}</section>`
+    :list.length>=10?'<section class="card"><h3>Pas de déclencheur net pour l\'instant</h3><p class="muted">Aucun facteur ne montre un lien à la fois modéré et peu probable d\'être dû au hasard. Continuez à noter vos journées.</p></section>':''}
+  ${res.length?`<section><h3>Tous les facteurs</h3><p class="small muted">Corrélation de rang de Spearman (ρ, de −1 à +1). À droite du trait : plus le facteur est élevé, plus la journée est difficile.</p>
+    <div>${res.map(a=>{const w=Math.abs(a.r)*50,col=a.r>0?'var(--warn)':'var(--info)';const sig=a.p<.05;
+      return `<div class="corr"><span><b>${esc(a.V.label)}</b><br><span class="small muted">lien ${strength(a.r)} · ${sig?'peu probable par hasard':'peut-être dû au hasard'} · ${a.n} j</span></span>
+      <span class="ctrack" aria-hidden="true"><i style="left:${a.r>0?50:50-w}%;width:${w}%;background:${col};opacity:${sig?1:.45}"></i></span>
+      <span class="num" style="text-align:right">${a.r>0?'+':''}${a.r.toFixed(2)}</span></div>`;}).join('')}</div></section>`:''}
+  <section class="card"><h3>Comment lire ces résultats</h3><ul class="small" style="margin:0;padding-left:1.2em">
+    <li>Une corrélation ne prouve pas une causalité : deux facteurs peuvent varier ensemble (pollen et chaleur, par exemple).</li>
+    <li>Avec une quinzaine de facteurs testés, un résultat « significatif » peut apparaître par hasard. Le seuil de 5 % est indicatif.</li>
+    <li>Pollens et pollution sont des valeurs modélisées sur une maille d'environ 11 km, pas des mesures à votre domicile.</li>
+    <li>Ces résultats préparent l'échange avec votre soignant. Ne modifiez pas votre traitement sur cette seule base.</li></ul></section>`;
+}
+
+/* ===================== 4. Mes documents ===================== */
+const DOC_TABS=[['soignants','Mes soignants'],['cr','Comptes rendus'],['bio','Bilans biologiques'],['ordo','Ordonnances']];
+const DOC_CAT={
+  cr:{titre:'Comptes rendus médicaux et d\'examens',icon:IC.doc,kinds:['Consultation','EFR (spirométrie)','Imagerie','Tests allergologiques','Hospitalisation','Autre'],empty:"Ajoutez les comptes rendus de consultation, d'EFR, de radiographie ou d'hospitalisation."},
+  bio:{titre:'Bilans biologiques',icon:IC.flask,kinds:['Prise de sang','Bilan allergologique','Autre'],empty:'Ajoutez vos résultats de prise de sang ou de bilan allergologique.'},
+  ordo:{titre:'Ordonnances',icon:IC.rx,kinds:['Ordonnance'],empty:'Ajoutez vos ordonnances : Asthm@ppli vous prévient quand une ordonnance arrive à échéance.'}};
+const ROLES=['Infirmier(ère) en pratique avancée','Pneumologue','Allergologue','Pneumo-pédiatre','Pédiatre','Médecin traitant','Pharmacie','Kinésithérapeute','École de l\'asthme','Autre'];
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const initials=s=>String(s).replace(/\(.*?\)/g,'').replace(/^(Dr|Pr)\.?\s+/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+function vDocs(v,p){
+  const sub=curSub('docs',DOC_TABS);
+  v.innerHTML=`${pagehead(PH_IC.docs,'Mes documents',p)}${subtabs('docs',DOC_TABS)}<div id="sv" style="display:flex;flex-direction:column;gap:18px"></div>`;
+  (sub==='soignants'?docSoignants:docList)($('#sv'),p,sub);
+}
+function docSoignants(v,p){
+  const cs=L(S.contacts,p),ipa=cs.find(c=>c.referent);
+  const c=p.commune,child=isChild(p);
+  const spes=child?[['pneumologue','Pneumologues'],['pediatre','Pédiatres'],['allergologue','Allergologues']]:[['pneumologue','Pneumologues'],['allergologue','Allergologues']];
+  v.innerHTML=`
+  <section class="card">
+    <div class="row between"><h3>Messagerie avec ${ipa?'votre IPA référent(e)':'l\'IPA référent(e)'}</h3><span class="demo-flag">Démonstration</span></div>
+    ${ipa?`<div class="person" style="border:0;padding:0"><span class="avatar ipa">${initials(ipa.nom)}</span><span><b>${esc(ipa.nom)}</b><br><span class="small muted">${esc(ipa.role)}</span></span><span></span></div>
+    <div class="chat" id="chat" aria-live="polite">${L(S.chat,p).map(m=>`<div class="bubble ${m.from}">${m.from==='auto'?'':''}<span>${esc(m.text)}</span><time>${fmtTime(m.ts)}</time></div>`).join('')||'<p class="small muted" style="text-align:center">Aucun message. Posez une question non urgente à votre IPA.</p>'}</div>
+    <form class="chatform" id="chatf"><label for="chatin" hidden>Votre message</label><input id="chatin" placeholder="Votre message (non urgent)…" autocomplete="off" maxlength="1000"><button class="btn primary" type="submit" aria-label="Envoyer">${IC.send.replace('<svg','<svg width="18" height="18"')}</button></form>
+    <p class="small muted">Prototype : les messages restent sur cet appareil et ne sont pas transmis. Une version réelle passerait par une messagerie sécurisée de santé (MSSanté). Pour une urgence, appelez le 15.</p>`
+    :`<p class="muted">Désignez l'infirmier(ère) en pratique avancée qui ${child?'suit votre enfant':'vous suit'} : ajoutez-le ci-dessous en cochant « IPA référent(e) ».</p>`}
+  </section>
+  <section><h3>Mes professionnels de santé</h3>
+    ${cs.length?`<div>${cs.map(x=>`<div class="person"><span class="avatar ${x.referent?'ipa':''}">${initials(x.nom)}</span>
+      <span style="min-width:0"><b>${esc(x.nom)}</b>${x.referent?' <span class="badge" style="background:var(--accent-soft);color:var(--accent)">Référent(e)</span>':''}<br><span class="small muted">${esc(x.role)}${x.adresse?' · '+esc(x.adresse):''}</span>${x.tel?`<br><a class="num small" href="tel:${esc(x.tel.replace(/\s/g,''))}">${esc(x.tel)}</a>`:''}</span>
+      <button class="btn ghost danger sm" data-del="${x.id}">Retirer</button></div>`).join('')}</div>`
+    :'<p class="muted">Aucun professionnel enregistré : pneumologue, allergologue, IPA, médecin traitant, pharmacie…</p>'}
+  </section>
+  <section class="card"><h3>Ajouter un professionnel</h3>
+    <form id="sf" class="grid2">
+      <div class="field"><label class="lbl" for="srole">Rôle</label><select id="srole" name="role">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></div>
+      <div class="field"><label class="lbl" for="snom">Nom</label><input id="snom" name="nom" required placeholder="Dr Martin"></div>
+      <div class="field"><label class="lbl" for="stel">Téléphone</label><input id="stel" name="tel" inputmode="tel" placeholder="01 23 45 67 89"></div>
+      <div class="field"><label class="lbl" for="sadr">Adresse ou lieu</label><input id="sadr" name="adresse" placeholder="Cabinet, hôpital…"></div>
+      <label class="row small" style="gap:8px"><input type="checkbox" name="referent" id="sref"> IPA référent(e) (ouvre la messagerie)</label>
+      <div class="row"><button class="btn primary" type="submit">Ajouter</button></div>
+    </form></section>
+  <section class="card"><h3>Trouver un spécialiste${c?' près de '+esc(c.nom):''}</h3>
+    <div class="row">${c?spes.map(([s,l])=>`<a class="btn" target="_blank" rel="noopener" href="https://www.doctolib.fr/${s}/${slug(c.nom)}">${l} sur Doctolib</a>`).join(''):'<span class="muted">Ajoutez une commune au profil.</span>'}</div>
+    <div class="row"><a class="btn ghost" target="_blank" rel="noopener" href="https://annuairesante.ameli.fr/">Annuaire santé de l'Assurance maladie</a><a class="btn ghost" target="_blank" rel="noopener" href="https://annuaire.sante.fr/">Annuaire Santé (RPPS)</a></div>
+  </section>`;
+  const ch=$('#chat');if(ch)ch.scrollTop=ch.scrollHeight;
+  const cf=$('#chatf');if(cf)cf.onsubmit=e=>{e.preventDefault();const t=$('#chatin').value.trim();if(!t)return;const msgs=L(S.chat,p);
+    msgs.push({id:uid(),from:'me',text:t,ts:Date.now()});save();render();
+    const lastAuto=[...msgs].reverse().find(m=>m.from==='auto');
+    if(!lastAuto||Date.now()-lastAuto.ts>10*60e3)setTimeout(()=>{msgs.push({id:uid(),from:'auto',text:`Réponse automatique : message bien reçu. ${first(ipa.nom)} vous répondra sous 48 h ouvrées. Pour une urgence, appelez le 15.`,ts:Date.now()});save();if(S.tab==='docs')render();},1200);
+    setTimeout(()=>{const i=$('#chatin');if(i)i.focus();},50);};
+  v.querySelectorAll('[data-del]').forEach(b=>armConfirm(b,'Confirmer',()=>{S.contacts[p.id]=cs.filter(x=>x.id!==b.dataset.del);save();render();}));
+  $('#sf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const nom=String(f.get('nom')).trim();if(!nom)return;
+    const ref=!!f.get('referent');if(ref)cs.forEach(x=>x.referent=false);
+    cs.push({id:uid(),role:f.get('role'),nom,tel:String(f.get('tel')||'').trim(),adresse:String(f.get('adresse')||'').trim(),referent:ref});save();render();};
+}
+function docList(v,p,cat){
+  const C=DOC_CAT[cat],all=L(S.docs,p),docs=all.filter(d=>d.cat===cat).sort((a,b)=>a.date<b.date?1:-1);
+  const ordo=cat==='ordo';
+  v.innerHTML=`
+  <section><h3>${C.titre}</h3>
+    ${docs.length?`<div>${docs.map(d=>{let exp='';if(ordo&&d.fin){const n=daysBetween(today(),d.fin);exp=n<0?'<span class="badge" style="background:var(--bad-bg);color:var(--bad)">Expirée</span>':n<=30?`<span class="badge" style="background:var(--warn-bg);color:var(--warn)">Expire dans ${n} j</span>`:`<span class="badge" style="background:var(--ok-bg);color:var(--ok)">Valable</span>`;}
+      return `<div class="docrow"><span class="ic">${d.fileType&&d.fileType.startsWith('image/')?IC.img:C.icon}</span>
+      <span style="min-width:0"><b>${esc(d.titre)}</b> ${exp} ${d.demo?'<span class="demo-flag">exemple</span>':''}<br>
+      <span class="small muted">${fmtDay(d.date)}${d.kind&&!ordo?' · '+esc(d.kind):''}${d.auteur?' · '+esc(d.auteur):''}${ordo&&d.fin?' · jusqu\'au '+fmtDay(d.fin):''}</span>
+      ${d.note?`<br><span class="small">${esc(d.note)}</span>`:''}</span>
+      <span class="row" style="gap:4px;flex-direction:column;align-items:stretch">${d.fileId?`<button class="btn sm" data-view="${d.id}">Voir</button>`:''}<button class="btn ghost danger sm" data-del="${d.id}">Supprimer</button></span></div>`;}).join('')}</div>`
+    :`<p class="muted">${C.empty}</p>`}
+  </section>
+  <section class="card"><h3>Ajouter ${ordo?'une ordonnance':cat==='bio'?'un bilan':'un compte rendu'}</h3>
+    <form id="docf" class="grid2">
+      <div class="field"><label class="lbl" for="dtitre">Titre</label><input id="dtitre" name="titre" required placeholder="${ordo?'Traitement de l\'asthme':cat==='bio'?'Prise de sang':'Consultation de pneumologie'}"></div>
+      ${C.kinds.length>1?`<div class="field"><label class="lbl" for="dkind">Type</label><select id="dkind" name="kind">${C.kinds.map(k=>`<option>${k}</option>`).join('')}</select></div>`:''}
+      <div class="field"><label class="lbl" for="ddat">Date</label><input id="ddat" type="date" name="date" value="${today()}" max="${today()}" required></div>
+      ${ordo?`<div class="field"><label class="lbl" for="dfin">Valable jusqu'au</label><input id="dfin" type="date" name="fin"></div>`:''}
+      <div class="field"><label class="lbl" for="daut">${ordo?'Prescripteur':cat==='bio'?'Laboratoire':'Auteur ou service'}</label><input id="daut" name="auteur"></div>
+      <div class="field"><label class="lbl" for="dfile">Fichier (photo ou PDF, facultatif)</label><input id="dfile" type="file" name="file" accept="image/*,application/pdf"></div>
+      <div class="field" style="grid-column:1/-1"><label class="lbl" for="dnote">${cat==='bio'?'Résultats à retenir':ordo?'Médicaments prescrits':'Résumé'}</label><textarea id="dnote" name="note"></textarea></div>
+      <div class="row"><button class="btn primary" type="submit">Ajouter</button><span id="docst" class="status"></span></div>
+    </form>
+    <p class="small muted">Documents enregistrés sur cet appareil uniquement. Une version réelle demanderait un hébergement certifié de données de santé (HDS) ou un lien avec Mon espace santé.</p>
+  </section>`;
+  v.querySelectorAll('[data-del]').forEach(b=>armConfirm(b,'Confirmer',async()=>{const d=all.find(x=>x.id===b.dataset.del);if(d&&d.fileId)await IDB.del(d.fileId);S.docs[p.id]=all.filter(x=>x.id!==b.dataset.del);save();render();}));
+  v.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewDoc(all.find(x=>x.id===b.dataset.view)));
+  $('#docf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const file=f.get('file');
+    const d={id:uid(),cat,kind:f.get('kind')||C.kinds[0],titre:String(f.get('titre')).trim(),date:f.get('date'),fin:f.get('fin')||null,auteur:String(f.get('auteur')||'').trim(),note:String(f.get('note')||'').trim()};
+    if(file&&file.size){if(file.size>15e6){$('#docst').textContent='Fichier trop lourd (15 Mo maximum).';return;}
+      d.fileId='f-'+uid();d.fileName=file.name;d.fileType=file.type;$('#docst').textContent='Enregistrement…';await IDB.put(d.fileId,file);}
+    all.push(d);save();render();};
+}
+async function viewDoc(d){
+  const blob=await IDB.get(d.fileId);
+  if(!blob){openModal(`<h3 id="modalTitle">${esc(d.titre)}</h3><p class="muted">Fichier introuvable sur cet appareil.</p><div><button class="btn" data-close>Fermer</button></div>`);return;}
+  const url=URL.createObjectURL(blob);
+  openModal(`<div class="row between"><h3 id="modalTitle">${esc(d.titre)}</h3><button class="btn ghost" data-close>Fermer</button></div>
+    ${blob.type.startsWith('image/')?`<img src="${url}" alt="${esc(d.titre)}">`:`<p>${esc(d.fileName||'Document PDF')}</p><div><a class="btn primary" href="${url}" target="_blank" rel="noopener">Ouvrir le PDF</a></div>`}`);
+}
+
+/* ===================== 5. Éducation ===================== */
+const EDU_TABS=[['learn',"J'apprends"],['quiz','Je me teste']];
+function vEdu(v,p){
+  const sub=curSub('edu',EDU_TABS),aud=audOf(p);
+  v.innerHTML=`${pagehead(PH_IC.edu,'Éducation',p,`Contenus pour un profil ${AUD_LABEL[aud]} · ${esc(p.nom)}`)}${subtabs('edu',EDU_TABS)}<div id="sv" style="display:flex;flex-direction:column;gap:18px"></div>`;
+  (sub==='learn'?eduLearn:eduQuiz)($('#sv'),p,aud);
+}
+const eduState=p=>S.edu[p.id]||(S.edu[p.id]={read:{},best:null,last:null});
+function eduLearn(v,p,aud){
+  const caps=CAPS.filter(c=>c.aud.includes(aud)),st=eduState(p),done=caps.filter(c=>st.read[c.id]).length;
+  v.innerHTML=`
+  <section><div class="row between"><h3>Capsules d'une minute</h3><span class="small muted num">${done}/${caps.length} vues</span></div>
+    <div class="progress"><i style="width:${done/caps.length*100}%"></i></div>
+    <div class="caps">${caps.map(c=>`<button class="capsule" data-cap="${c.id}">${ILL[c.ill]()}<span class="c-in"><b style="font-family:var(--f-display);font-size:1.05rem">${esc(c.t)}</b><span class="small muted">1 min · ${c.b.length} points clés</span>${st.read[c.id]?'<span class="done">✓ Vue</span>':''}</span></button>`).join('')}</div>
+    <p class="small muted">Faites défiler les vignettes. Contenus à faire valider par un professionnel de santé avant diffusion.</p></section>
+  <section class="card"><div class="row between"><div><h3>Et maintenant, testez-vous</h3><p class="small muted">${QUIZ.filter(q=>q.aud.includes(aud)).length} questions rapides.${st.best!=null?` Meilleur score : ${st.best}.`:''}</p></div><button class="btn leaf" data-sub="edu:quiz">Je me teste</button></div></section>`;
+  v.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{const c=CAPS.find(x=>x.id===b.dataset.cap);
+    openModal(`<div class="ill">${ILL[c.ill]()}</div><h3 id="modalTitle" style="font-size:1.4rem">${esc(c.t)}</h3>
+      <div style="display:flex;flex-direction:column;gap:10px">${c.b.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+      <div class="row"><button class="btn leaf" id="capok">J'ai compris</button><button class="btn ghost" data-close>Fermer</button></div>`,
+      sh=>{sh.querySelector('#capok').onclick=()=>{st.read[c.id]=1;save();closeModal();render();};});});
+}
+let QZ=null;
+function eduQuiz(v,p,aud){
+  const qs=QUIZ.filter(q=>q.aud.includes(aud)),st=eduState(p);
+  if(!QZ||QZ.pid!==p.id||QZ.aud!==aud)QZ={pid:p.id,aud,i:-1,score:0,ans:null};
+  if(QZ.i<0){v.innerHTML=`<section class="card"><h3>Je me teste</h3><p>${qs.length} questions à choix multiple, adaptées au profil ${AUD_LABEL[aud]}. Une explication suit chaque réponse.</p>
+    ${st.best!=null?`<p class="small muted">Meilleur score : <b class="num">${st.best}/${qs.length}</b>${st.last?` · dernier essai le ${fmtDate(st.last)}`:''}</p>`:''}
+    <div><button class="btn primary" id="qstart">Commencer</button></div></section>`;$('#qstart').onclick=()=>{QZ.i=0;QZ.score=0;QZ.ans=null;render();};return;}
+  if(QZ.i>=qs.length){const s=QZ.score,n=qs.length;
+    if(st.best==null||s>st.best)st.best=s;st.last=today();save();
+    v.innerHTML=`<section class="card" style="align-items:flex-start"><span class="verdict">${s}/${n}</span>
+      <p>${s===n?'Parfait : vous maîtrisez les bases.':s>=n*.7?'Très bien. Relisez les capsules des questions manquées.':'Les capsules « J\'apprends » vont vous aider à progresser.'}</p>
+      <div class="row"><button class="btn primary" id="qagain">Recommencer</button><button class="btn" data-sub="edu:learn">Revoir les capsules</button></div></section>`;
+    $('#qagain').onclick=()=>{QZ.i=0;QZ.score=0;QZ.ans=null;render();};return;}
+  const q=qs[QZ.i];
+  v.innerHTML=`<section class="card">
+    <div class="row between"><span class="small muted num">Question ${QZ.i+1}/${qs.length}</span><span class="small muted num">Score ${QZ.score}</span></div>
+    <div class="progress"><i style="width:${QZ.i/qs.length*100}%"></i></div>
+    <h3>${esc(q.q)}</h3>
+    <div style="display:flex;flex-direction:column;gap:8px">${q.o.map((o,k)=>`<button class="opt ${QZ.ans!=null?(k===q.c?'right':k===QZ.ans?'wrong':''):''}" data-o="${k}" ${QZ.ans!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+    ${QZ.ans!=null?`<div class="alert ${QZ.ans===q.c?'good':'warn'}"><strong>${QZ.ans===q.c?'Bonne réponse.':'Pas tout à fait.'}</strong><span>${esc(q.e)}</span></div>
+      <div><button class="btn primary" id="qnext">${QZ.i+1<qs.length?'Question suivante':'Voir mon score'}</button></div>`:''}
+  </section>`;
+  v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{QZ.ans=+b.dataset.o;if(QZ.ans===q.c)QZ.score++;render();});
+  const nx=$('#qnext');if(nx){nx.onclick=()=>{QZ.i++;QZ.ans=null;render();};nx.focus();}
+}
+
+/* ===================== réglages et profils ===================== */
+function openSettings(){
+  openModal(`<div class="row between"><h3 id="modalTitle" style="font-size:1.4rem">Profils et réglages</h3><button class="btn ghost" data-close>Fermer</button></div>
+    <form id="uf" class="card"><div class="field"><label class="lbl" for="uprenom">Votre prénom</label><input id="uprenom" value="${esc(S.user.prenom||'')}"></div><div><button class="btn" type="submit">Enregistrer</button></div></form>
+    <section><h3>Personnes suivies</h3>
+      <div>${S.profiles.map(x=>`<div class="person"><span class="avatar ${x.type==='enfant'?'':'ipa'}">${initials(x.nom)}</span><span><b>${esc(x.nom)}</b> ${x.demo?'<span class="demo-flag">exemple</span>':''}<br><span class="small muted">${TYPES[x.type]}${x.age?' · '+x.age+' ans':''}${x.commune?' · '+esc(x.commune.nom):''}</span></span><button class="btn sm" data-pedit="${x.id}">Modifier</button></div>`).join('')}</div>
+      <div><button class="btn primary" data-pedit="new">Ajouter une personne</button></div></section>
+    <section class="card"><h3>Sauvegarde</h3><p class="small muted">Les données restent dans ce navigateur. Exportez-les pour les garder ou les transférer (les fichiers joints ne sont pas inclus).</p>
+      <div class="row"><button class="btn" id="exp">Exporter (JSON)</button><label class="btn" for="imp">Importer</label><input id="imp" type="file" accept="application/json" hidden><button class="btn ghost danger" id="rst">Tout effacer et recharger les exemples</button></div>
+      <span id="bst" class="status"></span></section>`,
+  sh=>{
+    sh.querySelector('#uf').onsubmit=e=>{e.preventDefault();S.user.prenom=sh.querySelector('#uprenom').value.trim();save();render();openSettings();};
+    sh.querySelectorAll('[data-pedit]').forEach(b=>b.onclick=()=>openProfileForm(b.dataset.pedit));
+    sh.querySelector('#exp').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`asthmappli-${today()}.json`;document.body.appendChild(a);a.click();a.remove();};
+    sh.querySelector('#imp').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{const d=JSON.parse(t);if(!d.profiles||d.v!==2)throw 0;S=d;save();closeModal();render();}).catch(()=>{sh.querySelector('#bst').textContent='Fichier non reconnu : choisissez un export Asthm@ppli.';});};
+    armConfirm(sh.querySelector('#rst'),'Confirmer : tout effacer',()=>{S=seed();save();closeModal();render();});
+  });
+}
+function openProfileForm(id){
+  const ed=id==='new'?{id:'',nom:'',type:'adulte',age:'',commune:null,sens:[],seuil:1,fond:'',secours:'',depBest:''}:S.profiles.find(x=>x.id===id);
+  if(!ed)return;
+  openModal(`<div class="row between"><h3 id="modalTitle" style="font-size:1.3rem">${ed.id?'Modifier '+esc(ed.nom):'Nouvelle personne suivie'}</h3><button class="btn ghost" data-close>Fermer</button></div>
+    <form id="pf" style="display:flex;flex-direction:column;gap:14px">
+      <div class="grid2"><div class="field"><label class="lbl" for="pnom">Prénom</label><input id="pnom" name="nom" required value="${esc(ed.nom)}"></div>
+        <div class="field"><label class="lbl" for="page">Âge</label><input id="page" name="age" type="number" min="1" max="110" value="${ed.age||''}"></div></div>
+      <div class="field"><span class="lbl">Profil</span>${seg('type',Object.entries(TYPES),ed.type)}</div>
+      <div class="field"><label class="lbl" for="pcom">Commune</label><input id="pcom" autocomplete="off" placeholder="Nom de la commune" value="${ed.commune?esc(ed.commune.nom+' ('+ed.commune.cp+')'):''}"><div id="pres" class="results" hidden></div></div>
+      <div class="field"><span class="lbl">Pollens à surveiller</span><div class="seg">${TAXA.map(t=>`<label><input type="checkbox" name="sens" value="${t.k}" ${(ed.sens||[]).includes(t.k)?'checked':''}><span>${t.label}</span></label>`).join('')}</div></div>
+      <div class="field"><span class="lbl">Alerter à partir du niveau</span>${seg('seuil',[[1,'Modéré'],[2,'Élevé'],[3,'Très élevé']],ed.seuil??1)}</div>
+      <div class="grid2"><div class="field"><label class="lbl" for="pfond">Traitement de fond</label><input id="pfond" name="fond" value="${esc(ed.fond)}" placeholder="Tel que prescrit"></div>
+        <div class="field"><label class="lbl" for="psec">Traitement de secours</label><input id="psec" name="secours" value="${esc(ed.secours)}" placeholder="Tel que prescrit"></div>
+        <div class="field"><label class="lbl" for="pbest">Meilleur DEP (L/min)</label><input id="pbest" name="depBest" type="number" min="60" max="900" value="${ed.depBest||''}"></div></div>
+      <div class="row"><button class="btn primary" type="submit">Enregistrer</button>${ed.id?'<button class="btn ghost danger" type="button" id="pdel">Supprimer cette personne</button>':''}<span id="pst" class="status"></span></div>
+    </form>`,
+  sh=>{
+    let picked=ed.commune,tmr;const inp=sh.querySelector('#pcom'),box=sh.querySelector('#pres');
+    inp.oninput=()=>{picked=null;clearTimeout(tmr);const q=inp.value.trim();if(q.length<2){box.hidden=true;return;}
+      tmr=setTimeout(async()=>{try{const r=await getJSON(`https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(q)}&fields=nom,code,codesPostaux,centre,departement&boost=population&limit=6`);
+        box.innerHTML=r.length?r.map((c,i)=>`<button type="button" data-i="${i}">${esc(c.nom)} <span class="small muted">${esc((c.codesPostaux||[])[0]||'')} · ${esc(c.departement?c.departement.nom:'')}</span></button>`).join(''):'<button type="button" disabled>Aucune commune trouvée</button>';
+        box.hidden=false;box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const c=r[+b.dataset.i];picked={nom:c.nom,code:c.code,cp:(c.codesPostaux||[])[0]||'',lat:c.centre.coordinates[1],lon:c.centre.coordinates[0]};inp.value=`${c.nom} (${picked.cp})`;box.hidden=true;});}
+        catch(e){box.innerHTML='<button type="button" disabled>Recherche indisponible (connexion ?)</button>';box.hidden=false;}},250);};
+    const del=sh.querySelector('#pdel');if(del)armConfirm(del,'Confirmer la suppression',()=>{
+      S.profiles=S.profiles.filter(x=>x.id!==ed.id);['journal','tests','contacts','chat','docs','edu'].forEach(k=>delete S[k][ed.id]);
+      if(S.active===ed.id)S.active=S.profiles[0]?S.profiles[0].id:null;save();closeModal();render();});
+    sh.querySelector('#pf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+      if(inp.value.trim()&&!picked){sh.querySelector('#pst').textContent='Choisissez la commune dans la liste.';return;}
+      const data={nom:String(f.get('nom')).trim(),age:f.get('age')?+f.get('age'):null,type:f.get('type')||'adulte',commune:picked,sens:f.getAll('sens'),seuil:+f.get('seuil')||1,
+        fond:String(f.get('fond')||'').trim(),secours:String(f.get('secours')||'').trim(),depBest:f.get('depBest')?+f.get('depBest'):null};
+      if(ed.id)Object.assign(S.profiles.find(x=>x.id===ed.id),data);
+      else{const nid=uid();S.profiles.push({id:nid,...data});S.active=nid;}
+      save();closeModal();render();};
+  });
+}
+
+/* ===================== démarrage ===================== */
+render();
+</script>
+</body>
+</html>
